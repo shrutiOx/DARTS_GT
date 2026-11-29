@@ -1,0 +1,838 @@
+Lmod has detected the following error: The following module(s) are unknown:
+"cuda/12.0"
+
+Please check the spelling or version number. Also try "module spider ..."
+It is also possible your cache file is out-of-date; it may help to try:
+  $ module --ignore-cache load "cuda/12.0"
+
+Also make sure that all modulefiles written in TCL start with the string
+#%Module
+
+
+
+              total        used        free      shared  buff/cache   available
+Mem:          376Gi        20Gi       309Gi       1.6Gi        45Gi       350Gi
+Swap:         1.9Gi       3.0Mi       1.9Gi
+Sat Jul  5 03:24:22 2025       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 560.35.03              Driver Version: 560.35.03      CUDA Version: 12.6     |
+|-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  Tesla P100-PCIE-16GB           On  |   00000000:3B:00.0 Off |                    0 |
+| N/A   39C    P0             26W /  250W |       0MiB /  16384MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+                                                                                         
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI        PID   Type   Process name                              GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Running experiment with seed: 45
+Starting training for seed 45...
+Changed working directory to: /data/coml-deepcmb/lady6973/ABLATION_FINAL/GET_VANILLA/CLUSTER/TRANS
+Loading config from: /data/coml-deepcmb/lady6973/ABLATION_FINAL/GET_VANILLA/CLUSTER/TRANS/confignas.yaml
+Using device: cuda
+2025-07-05 03:25:03,803 - INFO - GPU Mem: 17.1GB
+2025-07-05 03:25:03,803 - INFO - Run directory: results/Cluster/Cluster-NAS-45
+2025-07-05 03:25:03,803 - INFO - Seed: 45
+2025-07-05 03:25:03,803 - INFO - === OPTIMIZED MOE CONFIGURATION ===
+2025-07-05 03:25:03,803 - INFO - Routing mode: none
+2025-07-05 03:25:03,803 - INFO - Expert types: ['GINE', 'CustomGatedGCN', 'GATV2']
+2025-07-05 03:25:03,803 - INFO - Number of layers: 20
+2025-07-05 03:25:03,804 - INFO - Uncertainty enabled: False
+2025-07-05 03:25:03,804 - INFO - Training mode: custom
+2025-07-05 03:25:03,804 - INFO - Optimization: Uncertainty only for last layer + test/val
+2025-07-05 03:25:03,804 - INFO - Additional features: Router weights logging + JSON export
+2025-07-05 03:25:18,444 - INFO - [*] Loaded dataset 'CLUSTER' from 'PyG-GNNBenchmarkDataset':
+/data/coml-deepcmb/lady6973/py310_new_venv/lib/python3.9/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+2025-07-05 03:25:18,446 - INFO -   Data(x=[1406436, 7], edge_index=[2, 51620680], y=[1406436])
+2025-07-05 03:25:18,533 - INFO -   undirected: True
+2025-07-05 03:25:18,533 - INFO -   num graphs: 12000
+/data/coml-deepcmb/lady6973/py310_new_venv/lib/python3.9/site-packages/torch_geometric/data/in_memory_dataset.py:300: UserWarning: It is not recommended to directly access the internal storage format `data` of an 'InMemoryDataset'. The data of the dataset is already cached, so any modifications to `data` will not be reflected when accessing its elements. Clearing the cache now by removing all elements in `dataset._data_list`. If you are absolutely certain what you are doing, access the internal storage via `InMemoryDataset._data` instead to suppress this warning. Alternatively, you can access stacked individual attributes of every graph via `dataset.{attr_name}`.
+  warnings.warn(msg)
+2025-07-05 03:25:18,533 - INFO -   avg num_nodes/graph: 117
+2025-07-05 03:25:18,534 - INFO -   num node features: 7
+2025-07-05 03:25:18,534 - INFO -   num edge features: 0
+2025-07-05 03:25:18,535 - INFO -   num classes: 6
+2025-07-05 03:25:18,535 - INFO - Parsed RWSE PE kernel times / steps: [1, 2, 4, 8, 16]
+2025-07-05 03:25:18,535 - INFO - Precomputing Positional Encoding statistics: ['LapPE', 'RWSE'] for all graphs...
+2025-07-05 03:25:18,544 - INFO -   ...estimated to be undirected: True
+  0%|          | 0/12000 [00:00<?, ?it/s] 15%|█▍        | 1751/12000 [00:10<00:58, 175.05it/s] 29%|██▊       | 3441/12000 [00:20<00:49, 171.47it/s] 43%|████▎     | 5142/12000 [00:30<00:40, 170.84it/s] 58%|█████▊    | 6909/12000 [00:40<00:29, 173.14it/s] 71%|███████▏  | 8567/12000 [00:50<00:20, 170.49it/s] 86%|████████▌ | 10294/12000 [01:00<00:09, 171.23it/s]100%|██████████| 12000/12000 [01:09<00:00, 171.50it/s]
+2025-07-05 03:26:29,315 - INFO - Done! Took 00:01:10.78
+2025-07-05 03:26:29,340 - INFO - [*] Loaded dataset 'CLUSTER' from 'PyG-GNNBenchmarkDataset'
+2025-07-05 03:26:29,498 - INFO - Created model type: <class 'torch_geometric.graphgym.model_builder.GraphGymModule'>
+2025-07-05 03:26:29,498 - INFO - Inner model type: <class 'graphgps.network.vanilla_model.VanillaModel'>
+2025-07-05 03:26:29,498 - INFO - Inner model has get_darts_model: False
+2025-07-05 03:26:29,503 - INFO - GraphGymModule(
+  (model): VanillaModel(
+    (encoder): FeatureEncoder(
+      (node_encoder): LapPENodeEncoder(
+        (linear_x): Linear(in_features=7, out_features=32, bias=True)
+        (linear_A): Linear(in_features=2, out_features=32, bias=True)
+        (pe_encoder): Sequential(
+          (0): ReLU()
+          (1): Linear(in_features=32, out_features=16, bias=True)
+          (2): ReLU()
+        )
+      )
+      (edge_encoder): DummyEdgeEncoder(
+        (encoder): Embedding(1, 48)
+      )
+    )
+    (layers): Sequential(
+      (0): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+      (1): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+      (2): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+      (3): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+      (4): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+      (5): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+      (6): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+      (7): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+      (8): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+      (9): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+      (10): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+      (11): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+      (12): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+      (13): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+      (14): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+      (15): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+      (16): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+      (17): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+      (18): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+      (19): VANLayer(
+        summary: dim_h=48, global_model_type=Transformer, heads=8
+        (self_attn): MultiheadAttention(
+          (out_proj): NonDynamicallyQuantizableLinear(in_features=48, out_features=48, bias=True)
+        )
+        (norm1_attn): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (dropout_attn): Dropout(p=0.0, inplace=False)
+        (ff_linear1): Linear(in_features=48, out_features=96, bias=True)
+        (ff_linear2): Linear(in_features=96, out_features=48, bias=True)
+        (act_fn_ff): ReLU()
+        (norm2): BatchNorm1d(48, eps=1e-05, momentum=0.1, affine=True, track_running_stats=True)
+        (ff_dropout1): Dropout(p=0.0, inplace=False)
+        (ff_dropout2): Dropout(p=0.0, inplace=False)
+      )
+    )
+    (post_mp): GNNInductiveNodeHead(
+      (layer_post_mp): MLP(
+        (model): Sequential(
+          (0): GeneralMultiLayer(
+            (Layer_0): GeneralLayer(
+              (layer): Linear(
+                (model): Linear(48, 48, bias=True)
+              )
+              (post_layer): Sequential(
+                (0): ReLU()
+              )
+            )
+            (Layer_1): GeneralLayer(
+              (layer): Linear(
+                (model): Linear(48, 48, bias=True)
+              )
+              (post_layer): Sequential(
+                (0): ReLU()
+              )
+            )
+          )
+          (1): Linear(
+            (model): Linear(48, 6, bias=True)
+          )
+        )
+      )
+    )
+  )
+)
+2025-07-05 03:26:29,507 - INFO - Number of parameters: 385,126
+2025-07-05 03:26:29,507 - INFO - Starting optimized training: 2025-07-05 03:26:29.507548
+2025-07-05 03:26:35,459 - INFO - [*] Loaded dataset 'CLUSTER' from 'PyG-GNNBenchmarkDataset':
+2025-07-05 03:26:35,459 - INFO -   Data(x=[1406436, 7], edge_index=[2, 51620680], y=[1406436])
+2025-07-05 03:26:35,461 - INFO -   undirected: True
+2025-07-05 03:26:35,461 - INFO -   num graphs: 12000
+2025-07-05 03:26:35,461 - INFO -   avg num_nodes/graph: 117
+2025-07-05 03:26:35,461 - INFO -   num node features: 7
+2025-07-05 03:26:35,461 - INFO -   num edge features: 0
+2025-07-05 03:26:35,463 - INFO -   num classes: 6
+2025-07-05 03:26:35,463 - INFO - Parsed RWSE PE kernel times / steps: [1, 2, 4, 8, 16]
+2025-07-05 03:26:35,463 - INFO - Precomputing Positional Encoding statistics: ['LapPE', 'RWSE'] for all graphs...
+2025-07-05 03:26:35,471 - INFO -   ...estimated to be undirected: True
+  0%|          | 0/12000 [00:00<?, ?it/s] 15%|█▍        | 1763/12000 [00:10<00:58, 176.26it/s] 29%|██▊       | 3441/12000 [00:20<00:49, 171.27it/s] 43%|████▎     | 5196/12000 [00:30<00:39, 173.20it/s] 57%|█████▋    | 6830/12000 [00:40<00:30, 169.29it/s] 72%|███████▏  | 8588/12000 [00:50<00:19, 171.62it/s] 86%|████████▌ | 10270/12000 [01:00<00:10, 170.43it/s]100%|██████████| 12000/12000 [01:09<00:00, 171.87it/s]
+2025-07-05 03:27:46,023 - INFO - Done! Took 00:01:10.56
+2025-07-05 03:27:46,048 - INFO - [*] Loaded dataset 'CLUSTER' from 'PyG-GNNBenchmarkDataset'
+2025-07-05 03:27:46,204 - INFO - === STARTING OPTIMIZED TRAINING ===
+2025-07-05 03:27:46,204 - INFO - Start from epoch 0
+2025-07-05 03:28:48,248 - INFO - train: {'epoch': 0, 'time_epoch': 61.03831, 'eta': 6042.79288, 'eta_hours': 1.67855, 'loss': 1.80086562, 'lr': 0.0, 'params': 385126, 'time_iter': 0.09766, 'accuracy': 0.1668, 'f1': 0.04779, 'accuracy-SBM': 0.16669, 'auc': 0.50181}
+2025-07-05 03:28:48,254 - INFO - ...computing epoch stats took: 0.99s
+2025-07-05 03:28:50,558 - INFO - val: {'epoch': 0, 'time_epoch': 2.26151, 'loss': 1.80212037, 'lr': 0, 'params': 385126, 'time_iter': 0.0359, 'accuracy': 0.16478, 'f1': 0.04716, 'accuracy-SBM': 0.16667, 'auc': 0.49942}
+2025-07-05 03:28:50,561 - INFO - ...computing epoch stats took: 0.04s
+2025-07-05 03:28:52,810 - INFO - test: {'epoch': 0, 'time_epoch': 2.21861, 'loss': 1.80240257, 'lr': 0, 'params': 385126, 'time_iter': 0.03522, 'accuracy': 0.16548, 'f1': 0.04733, 'accuracy-SBM': 0.16667, 'auc': 0.49988}
+2025-07-05 03:28:52,812 - INFO - ...computing epoch stats took: 0.03s
+2025-07-05 03:28:52,812 - INFO - > Epoch 0: took 66.6s (avg 66.6s) | Best so far: epoch 0	train_loss: 1.8009 train_accuracy-SBM: 0.1667	val_loss: 1.8021 val_accuracy-SBM: 0.1667	test_loss: 1.8024 test_accuracy-SBM: 0.1667
+2025-07-05 03:29:48,366 - INFO - train: {'epoch': 1, 'time_epoch': 55.15112, 'eta': 5693.28196, 'eta_hours': 1.58147, 'loss': 1.7727698, 'lr': 0.0002, 'params': 385126, 'time_iter': 0.08824, 'accuracy': 0.20481, 'f1': 0.20161, 'accuracy-SBM': 0.20479, 'auc': 0.5365}
+2025-07-05 03:29:48,371 - INFO - ...computing epoch stats took: 0.39s
+2025-07-05 03:29:50,470 - INFO - val: {'epoch': 1, 'time_epoch': 2.04378, 'loss': 1.76123003, 'lr': 0, 'params': 385126, 'time_iter': 0.03244, 'accuracy': 0.20886, 'f1': 0.17054, 'accuracy-SBM': 0.20745, 'auc': 0.54162}
+2025-07-05 03:29:50,479 - INFO - ...computing epoch stats took: 0.06s
+2025-07-05 03:29:52,511 - INFO - test: {'epoch': 1, 'time_epoch': 1.98649, 'loss': 1.76109596, 'lr': 0, 'params': 385126, 'time_iter': 0.03153, 'accuracy': 0.20719, 'f1': 0.1693, 'accuracy-SBM': 0.20698, 'auc': 0.53864}
+2025-07-05 03:29:52,512 - INFO - ...computing epoch stats took: 0.04s
+2025-07-05 03:29:52,512 - INFO - > Epoch 1: took 59.7s (avg 63.2s) | Best so far: epoch 1	train_loss: 1.7728 train_accuracy-SBM: 0.2048	val_loss: 1.7612 val_accuracy-SBM: 0.2074	test_loss: 1.7611 test_accuracy-SBM: 0.2070
+2025-07-05 03:30:47,815 - INFO - train: {'epoch': 2, 'time_epoch': 54.92959, 'eta': 5532.84837, 'eta_hours': 1.5369, 'loss': 1.74799599, 'lr': 0.0004, 'params': 385126, 'time_iter': 0.08789, 'accuracy': 0.20854, 'f1': 0.20733, 'accuracy-SBM': 0.20853, 'auc': 0.54482}
+2025-07-05 03:30:47,819 - INFO - ...computing epoch stats took: 0.36s
+2025-07-05 03:30:49,928 - INFO - val: {'epoch': 2, 'time_epoch': 2.05107, 'loss': 1.73793757, 'lr': 0, 'params': 385126, 'time_iter': 0.03256, 'accuracy': 0.21159, 'f1': 0.18998, 'accuracy-SBM': 0.21057, 'auc': 0.5492}
+2025-07-05 03:30:49,930 - INFO - ...computing epoch stats took: 0.06s
+2025-07-05 03:30:52,029 - INFO - test: {'epoch': 2, 'time_epoch': 2.05071, 'loss': 1.73751955, 'lr': 0, 'params': 385126, 'time_iter': 0.03255, 'accuracy': 0.20791, 'f1': 0.18624, 'accuracy-SBM': 0.20751, 'auc': 0.54537}
+2025-07-05 03:30:52,030 - INFO - ...computing epoch stats took: 0.05s
+2025-07-05 03:30:52,031 - INFO - > Epoch 2: took 59.5s (avg 61.9s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:31:47,940 - INFO - train: {'epoch': 3, 'time_epoch': 55.63313, 'eta': 5442.05159, 'eta_hours': 1.51168, 'loss': 1.72657947, 'lr': 0.0006, 'params': 385126, 'time_iter': 0.08901, 'accuracy': 0.2103, 'f1': 0.20549, 'accuracy-SBM': 0.21028, 'auc': 0.54995}
+2025-07-05 03:31:50,061 - INFO - val: {'epoch': 3, 'time_epoch': 2.05007, 'loss': 1.71956976, 'lr': 0, 'params': 385126, 'time_iter': 0.03254, 'accuracy': 0.20951, 'f1': 0.13023, 'accuracy-SBM': 0.20907, 'auc': 0.54864}
+2025-07-05 03:31:52,148 - INFO - test: {'epoch': 3, 'time_epoch': 2.02896, 'loss': 1.71862572, 'lr': 0, 'params': 385126, 'time_iter': 0.03221, 'accuracy': 0.21025, 'f1': 0.13137, 'accuracy-SBM': 0.20967, 'auc': 0.55024}
+2025-07-05 03:31:52,150 - INFO - > Epoch 3: took 60.1s (avg 61.5s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:32:49,696 - INFO - train: {'epoch': 4, 'time_epoch': 57.16982, 'eta': 5394.51736, 'eta_hours': 1.49848, 'loss': 1.71364362, 'lr': 0.0008, 'params': 385126, 'time_iter': 0.09147, 'accuracy': 0.2083, 'f1': 0.20566, 'accuracy-SBM': 0.20829, 'auc': 0.54962}
+2025-07-05 03:32:51,840 - INFO - val: {'epoch': 4, 'time_epoch': 2.06766, 'loss': 1.70975686, 'lr': 0, 'params': 385126, 'time_iter': 0.03282, 'accuracy': 0.20841, 'f1': 0.15429, 'accuracy-SBM': 0.20888, 'auc': 0.54775}
+2025-07-05 03:32:54,002 - INFO - test: {'epoch': 4, 'time_epoch': 2.1011, 'loss': 1.70850349, 'lr': 0, 'params': 385126, 'time_iter': 0.03335, 'accuracy': 0.20953, 'f1': 0.15717, 'accuracy-SBM': 0.21071, 'auc': 0.55075}
+2025-07-05 03:32:54,004 - INFO - > Epoch 4: took 61.9s (avg 61.6s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:33:52,383 - INFO - train: {'epoch': 5, 'time_epoch': 57.90066, 'eta': 5355.2211, 'eta_hours': 1.48756, 'loss': 1.7073412, 'lr': 0.001, 'params': 385126, 'time_iter': 0.09264, 'accuracy': 0.20834, 'f1': 0.20501, 'accuracy-SBM': 0.20835, 'auc': 0.5492}
+2025-07-05 03:33:54,687 - INFO - val: {'epoch': 5, 'time_epoch': 2.22545, 'loss': 1.7051738, 'lr': 0, 'params': 385126, 'time_iter': 0.03532, 'accuracy': 0.20722, 'f1': 0.12954, 'accuracy-SBM': 0.20901, 'auc': 0.55032}
+2025-07-05 03:33:56,977 - INFO - test: {'epoch': 5, 'time_epoch': 2.22786, 'loss': 1.70404185, 'lr': 0, 'params': 385126, 'time_iter': 0.03536, 'accuracy': 0.20848, 'f1': 0.13082, 'accuracy-SBM': 0.20961, 'auc': 0.55267}
+2025-07-05 03:33:56,980 - INFO - > Epoch 5: took 63.0s (avg 61.8s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:34:55,126 - INFO - train: {'epoch': 6, 'time_epoch': 57.89315, 'eta': 5310.50953, 'eta_hours': 1.47514, 'loss': 1.70592352, 'lr': 0.00099973, 'params': 385126, 'time_iter': 0.09263, 'accuracy': 0.20945, 'f1': 0.20632, 'accuracy-SBM': 0.20944, 'auc': 0.54938}
+2025-07-05 03:34:57,216 - INFO - val: {'epoch': 6, 'time_epoch': 2.00509, 'loss': 1.70299635, 'lr': 0, 'params': 385126, 'time_iter': 0.03183, 'accuracy': 0.20841, 'f1': 0.14577, 'accuracy-SBM': 0.20891, 'auc': 0.55046}
+2025-07-05 03:34:59,364 - INFO - test: {'epoch': 6, 'time_epoch': 2.08712, 'loss': 1.70188728, 'lr': 0, 'params': 385126, 'time_iter': 0.03313, 'accuracy': 0.20751, 'f1': 0.14645, 'accuracy-SBM': 0.20917, 'auc': 0.55069}
+2025-07-05 03:34:59,366 - INFO - > Epoch 6: took 62.4s (avg 61.9s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:35:57,419 - INFO - train: {'epoch': 7, 'time_epoch': 57.67596, 'eta': 5260.00493, 'eta_hours': 1.46111, 'loss': 1.7032216, 'lr': 0.00099891, 'params': 385126, 'time_iter': 0.09228, 'accuracy': 0.20984, 'f1': 0.20833, 'accuracy-SBM': 0.20984, 'auc': 0.55046}
+2025-07-05 03:35:59,721 - INFO - val: {'epoch': 7, 'time_epoch': 2.2243, 'loss': 1.71713128, 'lr': 0, 'params': 385126, 'time_iter': 0.03531, 'accuracy': 0.20199, 'f1': 0.11396, 'accuracy-SBM': 0.2006, 'auc': 0.54699}
+2025-07-05 03:36:02,053 - INFO - test: {'epoch': 7, 'time_epoch': 2.26514, 'loss': 1.71617666, 'lr': 0, 'params': 385126, 'time_iter': 0.03595, 'accuracy': 0.20382, 'f1': 0.11533, 'accuracy-SBM': 0.20115, 'auc': 0.54873}
+2025-07-05 03:36:02,056 - INFO - > Epoch 7: took 62.7s (avg 62.0s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:37:01,174 - INFO - train: {'epoch': 8, 'time_epoch': 58.7868, 'eta': 5219.13852, 'eta_hours': 1.44976, 'loss': 1.70192258, 'lr': 0.00099754, 'params': 385126, 'time_iter': 0.09406, 'accuracy': 0.20869, 'f1': 0.204, 'accuracy-SBM': 0.20867, 'auc': 0.549}
+2025-07-05 03:37:03,752 - INFO - val: {'epoch': 8, 'time_epoch': 2.49503, 'loss': 1.70167714, 'lr': 0, 'params': 385126, 'time_iter': 0.0396, 'accuracy': 0.20555, 'f1': 0.12925, 'accuracy-SBM': 0.20891, 'auc': 0.54933}
+2025-07-05 03:37:06,145 - INFO - test: {'epoch': 8, 'time_epoch': 2.32652, 'loss': 1.70046605, 'lr': 0, 'params': 385126, 'time_iter': 0.03693, 'accuracy': 0.20939, 'f1': 0.13161, 'accuracy-SBM': 0.20985, 'auc': 0.54892}
+2025-07-05 03:37:06,148 - INFO - > Epoch 8: took 64.1s (avg 62.2s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:38:05,199 - INFO - train: {'epoch': 9, 'time_epoch': 58.66347, 'eta': 5173.57807, 'eta_hours': 1.43711, 'loss': 1.70135118, 'lr': 0.00099563, 'params': 385126, 'time_iter': 0.09386, 'accuracy': 0.20921, 'f1': 0.20674, 'accuracy-SBM': 0.20917, 'auc': 0.54882}
+2025-07-05 03:38:07,269 - INFO - val: {'epoch': 9, 'time_epoch': 2.00248, 'loss': 1.70119838, 'lr': 0, 'params': 385126, 'time_iter': 0.03179, 'accuracy': 0.20556, 'f1': 0.12896, 'accuracy-SBM': 0.20893, 'auc': 0.5507}
+2025-07-05 03:38:09,362 - INFO - test: {'epoch': 9, 'time_epoch': 2.03065, 'loss': 1.69992668, 'lr': 0, 'params': 385126, 'time_iter': 0.03223, 'accuracy': 0.2092, 'f1': 0.13106, 'accuracy-SBM': 0.20965, 'auc': 0.54893}
+2025-07-05 03:38:09,364 - INFO - > Epoch 9: took 63.2s (avg 62.3s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:39:07,141 - INFO - train: {'epoch': 10, 'time_epoch': 57.4707, 'eta': 5115.98461, 'eta_hours': 1.42111, 'loss': 1.7016494, 'lr': 0.00099318, 'params': 385126, 'time_iter': 0.09195, 'accuracy': 0.20906, 'f1': 0.2075, 'accuracy-SBM': 0.20902, 'auc': 0.54912}
+2025-07-05 03:39:09,609 - INFO - val: {'epoch': 10, 'time_epoch': 2.3844, 'loss': 1.70141026, 'lr': 0, 'params': 385126, 'time_iter': 0.03785, 'accuracy': 0.20722, 'f1': 0.12954, 'accuracy-SBM': 0.20901, 'auc': 0.55187}
+2025-07-05 03:39:11,903 - INFO - test: {'epoch': 10, 'time_epoch': 2.24208, 'loss': 1.70012393, 'lr': 0, 'params': 385126, 'time_iter': 0.03559, 'accuracy': 0.20848, 'f1': 0.13082, 'accuracy-SBM': 0.20961, 'auc': 0.54552}
+2025-07-05 03:39:11,905 - INFO - > Epoch 10: took 62.5s (avg 62.3s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:40:10,098 - INFO - train: {'epoch': 11, 'time_epoch': 57.83364, 'eta': 5061.07321, 'eta_hours': 1.40585, 'loss': 1.70170543, 'lr': 0.00099019, 'params': 385126, 'time_iter': 0.09253, 'accuracy': 0.20982, 'f1': 0.20709, 'accuracy-SBM': 0.2098, 'auc': 0.55022}
+2025-07-05 03:40:12,343 - INFO - val: {'epoch': 11, 'time_epoch': 2.16759, 'loss': 1.70074205, 'lr': 0, 'params': 385126, 'time_iter': 0.03441, 'accuracy': 0.20947, 'f1': 0.1353, 'accuracy-SBM': 0.20906, 'auc': 0.54776}
+2025-07-05 03:40:14,771 - INFO - test: {'epoch': 11, 'time_epoch': 2.3642, 'loss': 1.69964629, 'lr': 0, 'params': 385126, 'time_iter': 0.03753, 'accuracy': 0.21069, 'f1': 0.13843, 'accuracy-SBM': 0.21021, 'auc': 0.55035}
+2025-07-05 03:40:14,773 - INFO - > Epoch 11: took 62.9s (avg 62.4s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:41:13,059 - INFO - train: {'epoch': 12, 'time_epoch': 57.89235, 'eta': 5006.10514, 'eta_hours': 1.39058, 'loss': 1.70112989, 'lr': 0.00098666, 'params': 385126, 'time_iter': 0.09263, 'accuracy': 0.20853, 'f1': 0.20707, 'accuracy-SBM': 0.20854, 'auc': 0.54847}
+2025-07-05 03:41:15,469 - INFO - val: {'epoch': 12, 'time_epoch': 2.33536, 'loss': 1.71584285, 'lr': 0, 'params': 385126, 'time_iter': 0.03707, 'accuracy': 0.19873, 'f1': 0.11296, 'accuracy-SBM': 0.20049, 'auc': 0.54898}
+2025-07-05 03:41:17,851 - INFO - test: {'epoch': 12, 'time_epoch': 2.32291, 'loss': 1.71491032, 'lr': 0, 'params': 385126, 'time_iter': 0.03687, 'accuracy': 0.19988, 'f1': 0.11388, 'accuracy-SBM': 0.2009, 'auc': 0.54517}
+2025-07-05 03:41:17,853 - INFO - > Epoch 12: took 63.1s (avg 62.4s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:42:17,211 - INFO - train: {'epoch': 13, 'time_epoch': 58.8145, 'eta': 4956.38394, 'eta_hours': 1.37677, 'loss': 1.72001174, 'lr': 0.0009826, 'params': 385126, 'time_iter': 0.0941, 'accuracy': 0.20705, 'f1': 0.13918, 'accuracy-SBM': 0.2073, 'auc': 0.53937}
+2025-07-05 03:42:19,332 - INFO - val: {'epoch': 13, 'time_epoch': 2.04548, 'loss': 1.71576657, 'lr': 0, 'params': 385126, 'time_iter': 0.03247, 'accuracy': 0.20842, 'f1': 0.12996, 'accuracy-SBM': 0.20908, 'auc': 0.54259}
+2025-07-05 03:42:21,435 - INFO - test: {'epoch': 13, 'time_epoch': 2.04635, 'loss': 1.71492636, 'lr': 0, 'params': 385126, 'time_iter': 0.03248, 'accuracy': 0.20752, 'f1': 0.13048, 'accuracy-SBM': 0.20956, 'auc': 0.54545}
+2025-07-05 03:42:21,437 - INFO - > Epoch 13: took 63.6s (avg 62.5s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:43:19,289 - INFO - train: {'epoch': 14, 'time_epoch': 57.29966, 'eta': 4896.86623, 'eta_hours': 1.36024, 'loss': 1.71753312, 'lr': 0.00097802, 'params': 385126, 'time_iter': 0.09168, 'accuracy': 0.20837, 'f1': 0.13438, 'accuracy-SBM': 0.20862, 'auc': 0.54134}
+2025-07-05 03:43:21,393 - INFO - val: {'epoch': 14, 'time_epoch': 2.03239, 'loss': 1.71589937, 'lr': 0, 'params': 385126, 'time_iter': 0.03226, 'accuracy': 0.20842, 'f1': 0.12996, 'accuracy-SBM': 0.20908, 'auc': 0.54294}
+2025-07-05 03:43:23,498 - INFO - test: {'epoch': 14, 'time_epoch': 2.04836, 'loss': 1.7149537, 'lr': 0, 'params': 385126, 'time_iter': 0.03251, 'accuracy': 0.20752, 'f1': 0.13048, 'accuracy-SBM': 0.20956, 'auc': 0.54267}
+2025-07-05 03:43:23,501 - INFO - > Epoch 14: took 62.1s (avg 62.5s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:44:21,336 - INFO - train: {'epoch': 15, 'time_epoch': 57.06092, 'eta': 4836.37235, 'eta_hours': 1.34344, 'loss': 1.71743799, 'lr': 0.00097291, 'params': 385126, 'time_iter': 0.0913, 'accuracy': 0.2084, 'f1': 0.13787, 'accuracy-SBM': 0.20865, 'auc': 0.54159}
+2025-07-05 03:44:23,738 - INFO - val: {'epoch': 15, 'time_epoch': 2.32712, 'loss': 1.71587472, 'lr': 0, 'params': 385126, 'time_iter': 0.03694, 'accuracy': 0.20742, 'f1': 0.14929, 'accuracy-SBM': 0.20832, 'auc': 0.54177}
+2025-07-05 03:44:26,117 - INFO - test: {'epoch': 15, 'time_epoch': 2.31794, 'loss': 1.71487118, 'lr': 0, 'params': 385126, 'time_iter': 0.03679, 'accuracy': 0.20638, 'f1': 0.14973, 'accuracy-SBM': 0.20821, 'auc': 0.54082}
+2025-07-05 03:44:26,119 - INFO - > Epoch 15: took 62.6s (avg 62.5s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:45:25,326 - INFO - train: {'epoch': 16, 'time_epoch': 58.50399, 'eta': 4783.32793, 'eta_hours': 1.3287, 'loss': 1.71828068, 'lr': 0.00096728, 'params': 385126, 'time_iter': 0.09361, 'accuracy': 0.20829, 'f1': 0.13128, 'accuracy-SBM': 0.20855, 'auc': 0.54091}
+2025-07-05 03:45:27,472 - INFO - val: {'epoch': 16, 'time_epoch': 2.07456, 'loss': 1.71590446, 'lr': 0, 'params': 385126, 'time_iter': 0.03293, 'accuracy': 0.20842, 'f1': 0.12996, 'accuracy-SBM': 0.20908, 'auc': 0.53948}
+2025-07-05 03:45:29,533 - INFO - test: {'epoch': 16, 'time_epoch': 2.00041, 'loss': 1.71506599, 'lr': 0, 'params': 385126, 'time_iter': 0.03175, 'accuracy': 0.20752, 'f1': 0.13048, 'accuracy-SBM': 0.20956, 'auc': 0.54285}
+2025-07-05 03:45:29,535 - INFO - > Epoch 16: took 63.4s (avg 62.5s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:46:26,351 - INFO - train: {'epoch': 17, 'time_epoch': 56.25321, 'eta': 4719.42332, 'eta_hours': 1.31095, 'loss': 1.71757327, 'lr': 0.00096114, 'params': 385126, 'time_iter': 0.09001, 'accuracy': 0.20818, 'f1': 0.13286, 'accuracy-SBM': 0.20844, 'auc': 0.54063}
+2025-07-05 03:46:28,464 - INFO - val: {'epoch': 17, 'time_epoch': 2.0438, 'loss': 1.71565291, 'lr': 0, 'params': 385126, 'time_iter': 0.03244, 'accuracy': 0.20842, 'f1': 0.12996, 'accuracy-SBM': 0.20908, 'auc': 0.54142}
+2025-07-05 03:46:30,573 - INFO - test: {'epoch': 17, 'time_epoch': 2.05288, 'loss': 1.71475501, 'lr': 0, 'params': 385126, 'time_iter': 0.03259, 'accuracy': 0.20752, 'f1': 0.13048, 'accuracy-SBM': 0.20956, 'auc': 0.54131}
+2025-07-05 03:46:30,578 - INFO - > Epoch 17: took 61.0s (avg 62.5s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:47:26,336 - INFO - train: {'epoch': 18, 'time_epoch': 55.1826, 'eta': 4651.75997, 'eta_hours': 1.29216, 'loss': 1.7192684, 'lr': 0.0009545, 'params': 385126, 'time_iter': 0.08829, 'accuracy': 0.20805, 'f1': 0.13035, 'accuracy-SBM': 0.20831, 'auc': 0.53987}
+2025-07-05 03:47:28,435 - INFO - val: {'epoch': 18, 'time_epoch': 2.03261, 'loss': 1.72588656, 'lr': 0, 'params': 385126, 'time_iter': 0.03226, 'accuracy': 0.20842, 'f1': 0.12996, 'accuracy-SBM': 0.20908, 'auc': 0.5432}
+2025-07-05 03:47:30,539 - INFO - test: {'epoch': 18, 'time_epoch': 2.04004, 'loss': 1.72517229, 'lr': 0, 'params': 385126, 'time_iter': 0.03238, 'accuracy': 0.20752, 'f1': 0.13048, 'accuracy-SBM': 0.20956, 'auc': 0.54398}
+2025-07-05 03:47:30,541 - INFO - > Epoch 18: took 60.0s (avg 62.3s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:48:25,642 - INFO - train: {'epoch': 19, 'time_epoch': 54.56362, 'eta': 4582.86877, 'eta_hours': 1.27302, 'loss': 1.72264623, 'lr': 0.00094736, 'params': 385126, 'time_iter': 0.0873, 'accuracy': 0.20678, 'f1': 0.13025, 'accuracy-SBM': 0.20704, 'auc': 0.5398}
+2025-07-05 03:48:27,748 - INFO - val: {'epoch': 19, 'time_epoch': 2.0283, 'loss': 1.7196292, 'lr': 0, 'params': 385126, 'time_iter': 0.0322, 'accuracy': 0.20743, 'f1': 0.12961, 'accuracy-SBM': 0.20808, 'auc': 0.54337}
+2025-07-05 03:48:29,810 - INFO - test: {'epoch': 19, 'time_epoch': 2.00575, 'loss': 1.71917215, 'lr': 0, 'params': 385126, 'time_iter': 0.03184, 'accuracy': 0.20652, 'f1': 0.13014, 'accuracy-SBM': 0.20855, 'auc': 0.53958}
+2025-07-05 03:48:29,813 - INFO - > Epoch 19: took 59.3s (avg 62.2s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:49:25,880 - INFO - train: {'epoch': 20, 'time_epoch': 55.34715, 'eta': 4518.28966, 'eta_hours': 1.25508, 'loss': 1.72428518, 'lr': 0.00093974, 'params': 385126, 'time_iter': 0.08856, 'accuracy': 0.20605, 'f1': 0.13505, 'accuracy-SBM': 0.20629, 'auc': 0.53972}
+2025-07-05 03:49:28,051 - INFO - val: {'epoch': 20, 'time_epoch': 2.09945, 'loss': 1.71740995, 'lr': 0, 'params': 385126, 'time_iter': 0.03332, 'accuracy': 0.20842, 'f1': 0.12996, 'accuracy-SBM': 0.20908, 'auc': 0.53888}
+2025-07-05 03:49:30,280 - INFO - test: {'epoch': 20, 'time_epoch': 2.14505, 'loss': 1.71665094, 'lr': 0, 'params': 385126, 'time_iter': 0.03405, 'accuracy': 0.20752, 'f1': 0.13048, 'accuracy-SBM': 0.20956, 'auc': 0.53798}
+2025-07-05 03:49:30,283 - INFO - > Epoch 20: took 60.5s (avg 62.1s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:50:25,773 - INFO - train: {'epoch': 21, 'time_epoch': 54.89637, 'eta': 4452.95162, 'eta_hours': 1.23693, 'loss': 1.71935805, 'lr': 0.00093163, 'params': 385126, 'time_iter': 0.08783, 'accuracy': 0.20666, 'f1': 0.14366, 'accuracy-SBM': 0.2069, 'auc': 0.54136}
+2025-07-05 03:50:27,898 - INFO - val: {'epoch': 21, 'time_epoch': 2.05316, 'loss': 1.71590491, 'lr': 0, 'params': 385126, 'time_iter': 0.03259, 'accuracy': 0.20809, 'f1': 0.14544, 'accuracy-SBM': 0.2089, 'auc': 0.5439}
+2025-07-05 03:50:29,986 - INFO - test: {'epoch': 21, 'time_epoch': 2.03136, 'loss': 1.71487972, 'lr': 0, 'params': 385126, 'time_iter': 0.03224, 'accuracy': 0.20698, 'f1': 0.14536, 'accuracy-SBM': 0.20889, 'auc': 0.54329}
+2025-07-05 03:50:29,987 - INFO - > Epoch 21: took 59.7s (avg 62.0s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:51:25,588 - INFO - train: {'epoch': 22, 'time_epoch': 55.05718, 'eta': 4389.05992, 'eta_hours': 1.21918, 'loss': 1.72330211, 'lr': 0.00092305, 'params': 385126, 'time_iter': 0.08809, 'accuracy': 0.20578, 'f1': 0.13146, 'accuracy-SBM': 0.20603, 'auc': 0.54166}
+2025-07-05 03:51:27,888 - INFO - val: {'epoch': 22, 'time_epoch': 2.22585, 'loss': 1.74764699, 'lr': 0, 'params': 385126, 'time_iter': 0.03533, 'accuracy': 0.19072, 'f1': 0.11765, 'accuracy-SBM': 0.19257, 'auc': 0.53518}
+2025-07-05 03:51:29,922 - INFO - test: {'epoch': 22, 'time_epoch': 1.9667, 'loss': 1.74723018, 'lr': 0, 'params': 385126, 'time_iter': 0.03122, 'accuracy': 0.19236, 'f1': 0.11771, 'accuracy-SBM': 0.19354, 'auc': 0.53624}
+2025-07-05 03:51:29,924 - INFO - > Epoch 22: took 59.9s (avg 61.9s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:52:29,112 - INFO - train: {'epoch': 23, 'time_epoch': 58.20072, 'eta': 4335.85895, 'eta_hours': 1.20441, 'loss': 1.72720323, 'lr': 0.000914, 'params': 385126, 'time_iter': 0.09312, 'accuracy': 0.20413, 'f1': 0.1509, 'accuracy-SBM': 0.20433, 'auc': 0.54063}
+2025-07-05 03:52:31,857 - INFO - val: {'epoch': 23, 'time_epoch': 2.65271, 'loss': 1.72286673, 'lr': 0, 'params': 385126, 'time_iter': 0.04211, 'accuracy': 0.20842, 'f1': 0.12996, 'accuracy-SBM': 0.20908, 'auc': 0.54177}
+2025-07-05 03:52:34,562 - INFO - test: {'epoch': 23, 'time_epoch': 2.63656, 'loss': 1.72235626, 'lr': 0, 'params': 385126, 'time_iter': 0.04185, 'accuracy': 0.20752, 'f1': 0.13048, 'accuracy-SBM': 0.20956, 'auc': 0.54233}
+2025-07-05 03:52:34,566 - INFO - > Epoch 23: took 64.6s (avg 62.0s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:53:33,434 - INFO - train: {'epoch': 24, 'time_epoch': 58.31688, 'eta': 4282.60648, 'eta_hours': 1.18961, 'loss': 1.71467886, 'lr': 0.00090451, 'params': 385126, 'time_iter': 0.09331, 'accuracy': 0.20655, 'f1': 0.18732, 'accuracy-SBM': 0.20667, 'auc': 0.5456}
+2025-07-05 03:53:35,603 - INFO - val: {'epoch': 24, 'time_epoch': 2.0872, 'loss': 1.71252018, 'lr': 0, 'params': 385126, 'time_iter': 0.03313, 'accuracy': 0.20842, 'f1': 0.12996, 'accuracy-SBM': 0.20908, 'auc': 0.55041}
+2025-07-05 03:53:38,208 - INFO - test: {'epoch': 24, 'time_epoch': 2.53773, 'loss': 1.71172617, 'lr': 0, 'params': 385126, 'time_iter': 0.04028, 'accuracy': 0.20752, 'f1': 0.13048, 'accuracy-SBM': 0.20956, 'auc': 0.54896}
+2025-07-05 03:53:38,212 - INFO - > Epoch 24: took 63.6s (avg 62.1s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:54:38,195 - INFO - train: {'epoch': 25, 'time_epoch': 59.65645, 'eta': 4232.77706, 'eta_hours': 1.17577, 'loss': 1.7472525, 'lr': 0.00089457, 'params': 385126, 'time_iter': 0.09545, 'accuracy': 0.19138, 'f1': 0.18721, 'accuracy-SBM': 0.19139, 'auc': 0.52938}
+2025-07-05 03:54:40,804 - INFO - val: {'epoch': 25, 'time_epoch': 2.5254, 'loss': 1.75552929, 'lr': 0, 'params': 385126, 'time_iter': 0.04009, 'accuracy': 0.18747, 'f1': 0.09072, 'accuracy-SBM': 0.18813, 'auc': 0.53323}
+2025-07-05 03:54:43,274 - INFO - test: {'epoch': 25, 'time_epoch': 2.41237, 'loss': 1.75545774, 'lr': 0, 'params': 385126, 'time_iter': 0.03829, 'accuracy': 0.18562, 'f1': 0.09043, 'accuracy-SBM': 0.18777, 'auc': 0.53547}
+2025-07-05 03:54:43,276 - INFO - > Epoch 25: took 65.1s (avg 62.2s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:55:43,096 - INFO - train: {'epoch': 26, 'time_epoch': 59.41332, 'eta': 4181.56238, 'eta_hours': 1.16155, 'loss': 1.78349305, 'lr': 0.0008842, 'params': 385126, 'time_iter': 0.09506, 'accuracy': 0.17377, 'f1': 0.15098, 'accuracy-SBM': 0.17382, 'auc': 0.50911}
+2025-07-05 03:55:45,244 - INFO - val: {'epoch': 26, 'time_epoch': 2.07804, 'loss': 1.79175612, 'lr': 0, 'params': 385126, 'time_iter': 0.03298, 'accuracy': 0.16607, 'f1': 0.04761, 'accuracy-SBM': 0.16674, 'auc': 0.50517}
+2025-07-05 03:55:47,339 - INFO - test: {'epoch': 26, 'time_epoch': 2.0405, 'loss': 1.79176375, 'lr': 0, 'params': 385126, 'time_iter': 0.03239, 'accuracy': 0.16462, 'f1': 0.04731, 'accuracy-SBM': 0.16677, 'auc': 0.50836}
+2025-07-05 03:55:47,341 - INFO - > Epoch 26: took 64.1s (avg 62.3s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:56:46,067 - INFO - train: {'epoch': 27, 'time_epoch': 58.42847, 'eta': 4127.2296, 'eta_hours': 1.14645, 'loss': 1.79290328, 'lr': 0.00087341, 'params': 385126, 'time_iter': 0.09349, 'accuracy': 0.16764, 'f1': 0.13797, 'accuracy-SBM': 0.16775, 'auc': 0.50158}
+2025-07-05 03:56:48,167 - INFO - val: {'epoch': 27, 'time_epoch': 2.05445, 'loss': 1.79177944, 'lr': 0, 'params': 385126, 'time_iter': 0.03261, 'accuracy': 0.16599, 'f1': 0.04745, 'accuracy-SBM': 0.16667, 'auc': 0.50818}
+2025-07-05 03:56:50,220 - INFO - test: {'epoch': 27, 'time_epoch': 2.02145, 'loss': 1.79178747, 'lr': 0, 'params': 385126, 'time_iter': 0.03209, 'accuracy': 0.16452, 'f1': 0.04709, 'accuracy-SBM': 0.16667, 'auc': 0.51268}
+2025-07-05 03:56:50,222 - INFO - > Epoch 27: took 62.9s (avg 62.3s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:57:47,797 - INFO - train: {'epoch': 28, 'time_epoch': 57.08014, 'eta': 4069.31328, 'eta_hours': 1.13036, 'loss': 1.79214311, 'lr': 0.00086221, 'params': 385126, 'time_iter': 0.09133, 'accuracy': 0.16674, 'f1': 0.1226, 'accuracy-SBM': 0.16687, 'auc': 0.50035}
+2025-07-05 03:57:49,899 - INFO - val: {'epoch': 28, 'time_epoch': 2.05554, 'loss': 1.79177689, 'lr': 0, 'params': 385126, 'time_iter': 0.03263, 'accuracy': 0.16599, 'f1': 0.04745, 'accuracy-SBM': 0.16667, 'auc': 0.50649}
+2025-07-05 03:57:52,061 - INFO - test: {'epoch': 28, 'time_epoch': 2.12754, 'loss': 1.79180952, 'lr': 0, 'params': 385126, 'time_iter': 0.03377, 'accuracy': 0.16452, 'f1': 0.04709, 'accuracy-SBM': 0.16667, 'auc': 0.50445}
+2025-07-05 03:57:52,063 - INFO - > Epoch 28: took 61.8s (avg 62.3s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:58:52,719 - INFO - train: {'epoch': 29, 'time_epoch': 60.25216, 'eta': 4018.85407, 'eta_hours': 1.11635, 'loss': 1.79202647, 'lr': 0.00085062, 'params': 385126, 'time_iter': 0.0964, 'accuracy': 0.16565, 'f1': 0.09822, 'accuracy-SBM': 0.1656, 'auc': 0.49985}
+2025-07-05 03:58:54,913 - INFO - val: {'epoch': 29, 'time_epoch': 2.14322, 'loss': 1.79177487, 'lr': 0, 'params': 385126, 'time_iter': 0.03402, 'accuracy': 0.16599, 'f1': 0.04745, 'accuracy-SBM': 0.16667, 'auc': 0.49327}
+2025-07-05 03:58:57,415 - INFO - test: {'epoch': 29, 'time_epoch': 2.46138, 'loss': 1.79180884, 'lr': 0, 'params': 385126, 'time_iter': 0.03907, 'accuracy': 0.16452, 'f1': 0.04709, 'accuracy-SBM': 0.16667, 'auc': 0.49362}
+2025-07-05 03:58:57,417 - INFO - > Epoch 29: took 65.4s (avg 62.4s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 03:59:59,821 - INFO - train: {'epoch': 30, 'time_epoch': 61.91919, 'eta': 3971.47357, 'eta_hours': 1.10319, 'loss': 1.79192401, 'lr': 0.00083864, 'params': 385126, 'time_iter': 0.09907, 'accuracy': 0.16612, 'f1': 0.12572, 'accuracy-SBM': 0.16618, 'auc': 0.49921}
+2025-07-05 04:00:01,864 - INFO - val: {'epoch': 30, 'time_epoch': 1.99551, 'loss': 1.7917503, 'lr': 0, 'params': 385126, 'time_iter': 0.03167, 'accuracy': 0.16599, 'f1': 0.04745, 'accuracy-SBM': 0.16667, 'auc': 0.50749}
+2025-07-05 04:00:03,997 - INFO - test: {'epoch': 30, 'time_epoch': 2.09572, 'loss': 1.79180493, 'lr': 0, 'params': 385126, 'time_iter': 0.03327, 'accuracy': 0.16452, 'f1': 0.04709, 'accuracy-SBM': 0.16667, 'auc': 0.50655}
+2025-07-05 04:00:03,999 - INFO - > Epoch 30: took 66.6s (avg 62.5s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:01:03,715 - INFO - train: {'epoch': 31, 'time_epoch': 59.24827, 'eta': 3917.50869, 'eta_hours': 1.0882, 'loss': 1.79188077, 'lr': 0.00082629, 'params': 385126, 'time_iter': 0.0948, 'accuracy': 0.16729, 'f1': 0.1237, 'accuracy-SBM': 0.16735, 'auc': 0.50015}
+2025-07-05 04:01:05,762 - INFO - val: {'epoch': 31, 'time_epoch': 2.0019, 'loss': 1.79195818, 'lr': 0, 'params': 385126, 'time_iter': 0.03178, 'accuracy': 0.16478, 'f1': 0.04716, 'accuracy-SBM': 0.16667, 'auc': 0.50661}
+2025-07-05 04:01:07,865 - INFO - test: {'epoch': 31, 'time_epoch': 2.06396, 'loss': 1.79189205, 'lr': 0, 'params': 385126, 'time_iter': 0.03276, 'accuracy': 0.16548, 'f1': 0.04733, 'accuracy-SBM': 0.16667, 'auc': 0.50741}
+2025-07-05 04:01:07,868 - INFO - > Epoch 31: took 63.9s (avg 62.6s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:02:05,039 - INFO - train: {'epoch': 32, 'time_epoch': 56.75826, 'eta': 3858.16811, 'eta_hours': 1.07171, 'loss': 1.79184854, 'lr': 0.00081359, 'params': 385126, 'time_iter': 0.09081, 'accuracy': 0.16578, 'f1': 0.14334, 'accuracy-SBM': 0.16583, 'auc': 0.49917}
+2025-07-05 04:02:07,102 - INFO - val: {'epoch': 32, 'time_epoch': 2.01563, 'loss': 1.79184664, 'lr': 0, 'params': 385126, 'time_iter': 0.03199, 'accuracy': 0.16714, 'f1': 0.04774, 'accuracy-SBM': 0.16667, 'auc': 0.50105}
+2025-07-05 04:02:09,198 - INFO - test: {'epoch': 32, 'time_epoch': 2.0606, 'loss': 1.79179459, 'lr': 0, 'params': 385126, 'time_iter': 0.03271, 'accuracy': 0.16728, 'f1': 0.04777, 'accuracy-SBM': 0.16667, 'auc': 0.49963}
+2025-07-05 04:02:09,200 - INFO - > Epoch 32: took 61.3s (avg 62.5s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:03:05,804 - INFO - train: {'epoch': 33, 'time_epoch': 56.16168, 'eta': 3797.82138, 'eta_hours': 1.05495, 'loss': 1.79182023, 'lr': 0.00080054, 'params': 385126, 'time_iter': 0.08986, 'accuracy': 0.16623, 'f1': 0.11876, 'accuracy-SBM': 0.16609, 'auc': 0.49872}
+2025-07-05 04:03:08,088 - INFO - val: {'epoch': 33, 'time_epoch': 2.23344, 'loss': 1.79173653, 'lr': 0, 'params': 385126, 'time_iter': 0.03545, 'accuracy': 0.17091, 'f1': 0.04865, 'accuracy-SBM': 0.16667, 'auc': 0.50064}
+2025-07-05 04:03:10,322 - INFO - test: {'epoch': 33, 'time_epoch': 2.20079, 'loss': 1.79176777, 'lr': 0, 'params': 385126, 'time_iter': 0.03493, 'accuracy': 0.16709, 'f1': 0.04772, 'accuracy-SBM': 0.16667, 'auc': 0.49991}
+2025-07-05 04:03:10,324 - INFO - > Epoch 33: took 61.1s (avg 62.5s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:04:06,127 - INFO - train: {'epoch': 34, 'time_epoch': 55.51024, 'eta': 3736.50398, 'eta_hours': 1.03792, 'loss': 1.79181172, 'lr': 0.00078716, 'params': 385126, 'time_iter': 0.08882, 'accuracy': 0.16679, 'f1': 0.1246, 'accuracy-SBM': 0.16666, 'auc': 0.49974}
+2025-07-05 04:04:08,270 - INFO - val: {'epoch': 34, 'time_epoch': 2.09693, 'loss': 1.79173262, 'lr': 0, 'params': 385126, 'time_iter': 0.03328, 'accuracy': 0.17091, 'f1': 0.04865, 'accuracy-SBM': 0.16667, 'auc': 0.49849}
+2025-07-05 04:04:10,275 - INFO - test: {'epoch': 34, 'time_epoch': 1.97344, 'loss': 1.79180398, 'lr': 0, 'params': 385126, 'time_iter': 0.03132, 'accuracy': 0.16709, 'f1': 0.04772, 'accuracy-SBM': 0.16667, 'auc': 0.50221}
+2025-07-05 04:04:10,276 - INFO - > Epoch 34: took 60.0s (avg 62.4s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:05:06,769 - INFO - train: {'epoch': 35, 'time_epoch': 56.13559, 'eta': 3676.62092, 'eta_hours': 1.02128, 'loss': 1.79179702, 'lr': 0.00077347, 'params': 385126, 'time_iter': 0.08982, 'accuracy': 0.16636, 'f1': 0.12873, 'accuracy-SBM': 0.16631, 'auc': 0.50002}
+2025-07-05 04:05:08,835 - INFO - val: {'epoch': 35, 'time_epoch': 2.01638, 'loss': 1.79187147, 'lr': 0, 'params': 385126, 'time_iter': 0.03201, 'accuracy': 0.16804, 'f1': 0.04796, 'accuracy-SBM': 0.16667, 'auc': 0.50026}
+2025-07-05 04:05:11,074 - INFO - test: {'epoch': 35, 'time_epoch': 2.20568, 'loss': 1.79185797, 'lr': 0, 'params': 385126, 'time_iter': 0.03501, 'accuracy': 0.16942, 'f1': 0.04829, 'accuracy-SBM': 0.16667, 'auc': 0.49963}
+2025-07-05 04:05:11,075 - INFO - > Epoch 35: took 60.8s (avg 62.4s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:06:06,149 - INFO - train: {'epoch': 36, 'time_epoch': 54.54465, 'eta': 3614.23154, 'eta_hours': 1.00395, 'loss': 1.79184585, 'lr': 0.00075948, 'params': 385126, 'time_iter': 0.08727, 'accuracy': 0.16661, 'f1': 0.10949, 'accuracy-SBM': 0.1667, 'auc': 0.499}
+2025-07-05 04:06:08,256 - INFO - val: {'epoch': 36, 'time_epoch': 2.05584, 'loss': 1.79192151, 'lr': 0, 'params': 385126, 'time_iter': 0.03263, 'accuracy': 0.16599, 'f1': 0.04745, 'accuracy-SBM': 0.16667, 'auc': 0.49976}
+2025-07-05 04:06:10,435 - INFO - test: {'epoch': 36, 'time_epoch': 2.13874, 'loss': 1.79192177, 'lr': 0, 'params': 385126, 'time_iter': 0.03395, 'accuracy': 0.16452, 'f1': 0.04709, 'accuracy-SBM': 0.16667, 'auc': 0.50069}
+2025-07-05 04:06:10,437 - INFO - > Epoch 36: took 59.4s (avg 62.3s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:07:05,512 - INFO - train: {'epoch': 37, 'time_epoch': 54.70655, 'eta': 3552.51919, 'eta_hours': 0.98681, 'loss': 1.79192916, 'lr': 0.00074521, 'params': 385126, 'time_iter': 0.08753, 'accuracy': 0.16582, 'f1': 0.09661, 'accuracy-SBM': 0.16594, 'auc': 0.49885}
+2025-07-05 04:07:07,616 - INFO - val: {'epoch': 37, 'time_epoch': 2.05731, 'loss': 1.79183568, 'lr': 0, 'params': 385126, 'time_iter': 0.03266, 'accuracy': 0.16478, 'f1': 0.04716, 'accuracy-SBM': 0.16667, 'auc': 0.50036}
+2025-07-05 04:07:09,702 - INFO - test: {'epoch': 37, 'time_epoch': 2.05406, 'loss': 1.79181166, 'lr': 0, 'params': 385126, 'time_iter': 0.0326, 'accuracy': 0.16548, 'f1': 0.04733, 'accuracy-SBM': 0.16667, 'auc': 0.50033}
+2025-07-05 04:07:09,705 - INFO - > Epoch 37: took 59.3s (avg 62.2s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:08:05,908 - INFO - train: {'epoch': 38, 'time_epoch': 55.56858, 'eta': 3492.51441, 'eta_hours': 0.97014, 'loss': 1.79181855, 'lr': 0.00073067, 'params': 385126, 'time_iter': 0.08891, 'accuracy': 0.1664, 'f1': 0.11874, 'accuracy-SBM': 0.16637, 'auc': 0.49913}
+2025-07-05 04:08:08,052 - INFO - val: {'epoch': 38, 'time_epoch': 2.09346, 'loss': 1.79171515, 'lr': 0, 'params': 385126, 'time_iter': 0.03323, 'accuracy': 0.17091, 'f1': 0.04865, 'accuracy-SBM': 0.16667, 'auc': 0.49973}
+2025-07-05 04:08:10,191 - INFO - test: {'epoch': 38, 'time_epoch': 2.09763, 'loss': 1.79177463, 'lr': 0, 'params': 385126, 'time_iter': 0.0333, 'accuracy': 0.16709, 'f1': 0.04772, 'accuracy-SBM': 0.16667, 'auc': 0.49869}
+2025-07-05 04:08:10,194 - INFO - > Epoch 38: took 60.5s (avg 62.2s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:09:05,686 - INFO - train: {'epoch': 39, 'time_epoch': 55.20819, 'eta': 3432.19086, 'eta_hours': 0.95339, 'loss': 1.7918111, 'lr': 0.00071588, 'params': 385126, 'time_iter': 0.08833, 'accuracy': 0.16742, 'f1': 0.11919, 'accuracy-SBM': 0.16726, 'auc': 0.50061}
+2025-07-05 04:09:07,740 - INFO - val: {'epoch': 39, 'time_epoch': 2.0091, 'loss': 1.79200907, 'lr': 0, 'params': 385126, 'time_iter': 0.03189, 'accuracy': 0.16478, 'f1': 0.04716, 'accuracy-SBM': 0.16667, 'auc': 0.50039}
+2025-07-05 04:09:09,774 - INFO - test: {'epoch': 39, 'time_epoch': 2.00258, 'loss': 1.79201999, 'lr': 0, 'params': 385126, 'time_iter': 0.03179, 'accuracy': 0.16548, 'f1': 0.04733, 'accuracy-SBM': 0.16667, 'auc': 0.49981}
+2025-07-05 04:09:09,776 - INFO - > Epoch 39: took 59.6s (avg 62.1s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:10:04,960 - INFO - train: {'epoch': 40, 'time_epoch': 54.59573, 'eta': 3371.2355, 'eta_hours': 0.93645, 'loss': 1.79207483, 'lr': 0.00070085, 'params': 385126, 'time_iter': 0.08735, 'accuracy': 0.16696, 'f1': 0.09655, 'accuracy-SBM': 0.16688, 'auc': 0.49957}
+2025-07-05 04:10:07,079 - INFO - val: {'epoch': 40, 'time_epoch': 2.06649, 'loss': 1.79182344, 'lr': 0, 'params': 385126, 'time_iter': 0.0328, 'accuracy': 0.16714, 'f1': 0.04774, 'accuracy-SBM': 0.16667, 'auc': 0.50034}
+2025-07-05 04:10:09,147 - INFO - test: {'epoch': 40, 'time_epoch': 2.03578, 'loss': 1.79187123, 'lr': 0, 'params': 385126, 'time_iter': 0.03231, 'accuracy': 0.16728, 'f1': 0.04777, 'accuracy-SBM': 0.16667, 'auc': 0.50192}
+2025-07-05 04:10:09,152 - INFO - > Epoch 40: took 59.4s (avg 62.0s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:11:04,258 - INFO - train: {'epoch': 41, 'time_epoch': 54.68484, 'eta': 3310.70603, 'eta_hours': 0.91964, 'loss': 1.79202089, 'lr': 0.0006856, 'params': 385126, 'time_iter': 0.0875, 'accuracy': 0.16563, 'f1': 0.13675, 'accuracy-SBM': 0.16554, 'auc': 0.49904}
+2025-07-05 04:11:06,315 - INFO - val: {'epoch': 41, 'time_epoch': 2.01322, 'loss': 1.79198122, 'lr': 0, 'params': 385126, 'time_iter': 0.03196, 'accuracy': 0.16714, 'f1': 0.04774, 'accuracy-SBM': 0.16667, 'auc': 0.50166}
+2025-07-05 04:11:08,558 - INFO - test: {'epoch': 41, 'time_epoch': 2.21122, 'loss': 1.79208585, 'lr': 0, 'params': 385126, 'time_iter': 0.0351, 'accuracy': 0.16728, 'f1': 0.04777, 'accuracy-SBM': 0.16667, 'auc': 0.49913}
+2025-07-05 04:11:08,560 - INFO - > Epoch 41: took 59.4s (avg 62.0s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:12:04,178 - INFO - train: {'epoch': 42, 'time_epoch': 54.97823, 'eta': 3250.83732, 'eta_hours': 0.90301, 'loss': 1.79226456, 'lr': 0.00067015, 'params': 385126, 'time_iter': 0.08797, 'accuracy': 0.16631, 'f1': 0.08232, 'accuracy-SBM': 0.16653, 'auc': 0.50013}
+2025-07-05 04:12:06,235 - INFO - val: {'epoch': 42, 'time_epoch': 2.01032, 'loss': 1.79181035, 'lr': 0, 'params': 385126, 'time_iter': 0.03191, 'accuracy': 0.16599, 'f1': 0.04745, 'accuracy-SBM': 0.16667, 'auc': 0.50157}
+2025-07-05 04:12:08,279 - INFO - test: {'epoch': 42, 'time_epoch': 2.01239, 'loss': 1.79179448, 'lr': 0, 'params': 385126, 'time_iter': 0.03194, 'accuracy': 0.16452, 'f1': 0.04709, 'accuracy-SBM': 0.16667, 'auc': 0.50059}
+2025-07-05 04:12:08,282 - INFO - > Epoch 42: took 59.7s (avg 61.9s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:13:03,667 - INFO - train: {'epoch': 43, 'time_epoch': 55.05915, 'eta': 3191.29389, 'eta_hours': 0.88647, 'loss': 1.79215799, 'lr': 0.00065451, 'params': 385126, 'time_iter': 0.08809, 'accuracy': 0.16713, 'f1': 0.11641, 'accuracy-SBM': 0.16698, 'auc': 0.49986}
+2025-07-05 04:13:05,738 - INFO - val: {'epoch': 43, 'time_epoch': 2.02517, 'loss': 1.79232848, 'lr': 0, 'params': 385126, 'time_iter': 0.03215, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.49963}
+2025-07-05 04:13:07,817 - INFO - test: {'epoch': 43, 'time_epoch': 2.04227, 'loss': 1.79233908, 'lr': 0, 'params': 385126, 'time_iter': 0.03242, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.50129}
+2025-07-05 04:13:07,819 - INFO - > Epoch 43: took 59.5s (avg 61.9s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:14:03,331 - INFO - train: {'epoch': 44, 'time_epoch': 55.08295, 'eta': 3131.97885, 'eta_hours': 0.86999, 'loss': 1.79219733, 'lr': 0.0006387, 'params': 385126, 'time_iter': 0.08813, 'accuracy': 0.16636, 'f1': 0.08185, 'accuracy-SBM': 0.16641, 'auc': 0.49969}
+2025-07-05 04:14:05,377 - INFO - val: {'epoch': 44, 'time_epoch': 2.00161, 'loss': 1.7920279, 'lr': 0, 'params': 385126, 'time_iter': 0.03177, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.50035}
+2025-07-05 04:14:07,420 - INFO - test: {'epoch': 44, 'time_epoch': 2.00258, 'loss': 1.79200277, 'lr': 0, 'params': 385126, 'time_iter': 0.03179, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.50022}
+2025-07-05 04:14:07,433 - INFO - > Epoch 44: took 59.6s (avg 61.8s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:15:02,640 - INFO - train: {'epoch': 45, 'time_epoch': 54.82944, 'eta': 3072.55021, 'eta_hours': 0.85349, 'loss': 1.79191331, 'lr': 0.00062274, 'params': 385126, 'time_iter': 0.08773, 'accuracy': 0.16692, 'f1': 0.1371, 'accuracy-SBM': 0.16689, 'auc': 0.50001}
+2025-07-05 04:15:04,672 - INFO - val: {'epoch': 45, 'time_epoch': 1.98733, 'loss': 1.79183177, 'lr': 0, 'params': 385126, 'time_iter': 0.03154, 'accuracy': 0.17091, 'f1': 0.04865, 'accuracy-SBM': 0.16667, 'auc': 0.49905}
+2025-07-05 04:15:06,822 - INFO - test: {'epoch': 45, 'time_epoch': 2.11793, 'loss': 1.79187986, 'lr': 0, 'params': 385126, 'time_iter': 0.03362, 'accuracy': 0.16709, 'f1': 0.04772, 'accuracy-SBM': 0.16667, 'auc': 0.50166}
+2025-07-05 04:15:06,824 - INFO - > Epoch 45: took 59.4s (avg 61.8s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:16:01,946 - INFO - train: {'epoch': 46, 'time_epoch': 54.64862, 'eta': 3013.11338, 'eta_hours': 0.83698, 'loss': 1.7918175, 'lr': 0.00060665, 'params': 385126, 'time_iter': 0.08744, 'accuracy': 0.16758, 'f1': 0.09924, 'accuracy-SBM': 0.16749, 'auc': 0.50023}
+2025-07-05 04:16:04,071 - INFO - val: {'epoch': 46, 'time_epoch': 2.07823, 'loss': 1.79179475, 'lr': 0, 'params': 385126, 'time_iter': 0.03299, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.49933}
+2025-07-05 04:16:06,213 - INFO - test: {'epoch': 46, 'time_epoch': 2.10623, 'loss': 1.79178187, 'lr': 0, 'params': 385126, 'time_iter': 0.03343, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.49911}
+2025-07-05 04:16:06,216 - INFO - > Epoch 46: took 59.4s (avg 61.7s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:17:01,488 - INFO - train: {'epoch': 47, 'time_epoch': 54.85036, 'eta': 2954.09462, 'eta_hours': 0.82058, 'loss': 1.79182896, 'lr': 0.00059044, 'params': 385126, 'time_iter': 0.08776, 'accuracy': 0.16574, 'f1': 0.12793, 'accuracy-SBM': 0.16574, 'auc': 0.49918}
+2025-07-05 04:17:03,652 - INFO - val: {'epoch': 47, 'time_epoch': 2.11822, 'loss': 1.79178439, 'lr': 0, 'params': 385126, 'time_iter': 0.03362, 'accuracy': 0.16714, 'f1': 0.04774, 'accuracy-SBM': 0.16667, 'auc': 0.50087}
+2025-07-05 04:17:05,743 - INFO - test: {'epoch': 47, 'time_epoch': 2.06016, 'loss': 1.79182662, 'lr': 0, 'params': 385126, 'time_iter': 0.0327, 'accuracy': 0.16728, 'f1': 0.04777, 'accuracy-SBM': 0.16667, 'auc': 0.50136}
+2025-07-05 04:17:05,745 - INFO - > Epoch 47: took 59.5s (avg 61.7s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:18:01,267 - INFO - train: {'epoch': 48, 'time_epoch': 55.06425, 'eta': 2895.46861, 'eta_hours': 0.8043, 'loss': 1.79185863, 'lr': 0.00057413, 'params': 385126, 'time_iter': 0.0881, 'accuracy': 0.16738, 'f1': 0.11458, 'accuracy-SBM': 0.16737, 'auc': 0.50009}
+2025-07-05 04:18:03,330 - INFO - val: {'epoch': 48, 'time_epoch': 2.01695, 'loss': 1.79206728, 'lr': 0, 'params': 385126, 'time_iter': 0.03202, 'accuracy': 0.17091, 'f1': 0.04865, 'accuracy-SBM': 0.16667, 'auc': 0.49977}
+2025-07-05 04:18:05,378 - INFO - test: {'epoch': 48, 'time_epoch': 2.01017, 'loss': 1.79227166, 'lr': 0, 'params': 385126, 'time_iter': 0.03191, 'accuracy': 0.16709, 'f1': 0.04772, 'accuracy-SBM': 0.16667, 'auc': 0.50063}
+2025-07-05 04:18:05,380 - INFO - > Epoch 48: took 59.6s (avg 61.6s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:19:00,270 - INFO - train: {'epoch': 49, 'time_epoch': 54.35719, 'eta': 2836.27801, 'eta_hours': 0.78786, 'loss': 1.79191702, 'lr': 0.00055774, 'params': 385126, 'time_iter': 0.08697, 'accuracy': 0.16732, 'f1': 0.114, 'accuracy-SBM': 0.16728, 'auc': 0.4999}
+2025-07-05 04:19:02,354 - INFO - val: {'epoch': 49, 'time_epoch': 2.03861, 'loss': 1.79182973, 'lr': 0, 'params': 385126, 'time_iter': 0.03236, 'accuracy': 0.16599, 'f1': 0.04745, 'accuracy-SBM': 0.16667, 'auc': 0.4994}
+2025-07-05 04:19:04,401 - INFO - test: {'epoch': 49, 'time_epoch': 2.002, 'loss': 1.79188914, 'lr': 0, 'params': 385126, 'time_iter': 0.03178, 'accuracy': 0.16452, 'f1': 0.04709, 'accuracy-SBM': 0.16667, 'auc': 0.49762}
+2025-07-05 04:19:04,404 - INFO - > Epoch 49: took 59.0s (avg 61.6s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:19:59,760 - INFO - train: {'epoch': 50, 'time_epoch': 54.787, 'eta': 2777.68991, 'eta_hours': 0.77158, 'loss': 1.79184439, 'lr': 0.00054129, 'params': 385126, 'time_iter': 0.08766, 'accuracy': 0.16711, 'f1': 0.09082, 'accuracy-SBM': 0.16733, 'auc': 0.49985}
+2025-07-05 04:20:01,842 - INFO - val: {'epoch': 50, 'time_epoch': 2.03083, 'loss': 1.79176609, 'lr': 0, 'params': 385126, 'time_iter': 0.03224, 'accuracy': 0.16714, 'f1': 0.04774, 'accuracy-SBM': 0.16667, 'auc': 0.50139}
+2025-07-05 04:20:03,896 - INFO - test: {'epoch': 50, 'time_epoch': 2.02147, 'loss': 1.79177549, 'lr': 0, 'params': 385126, 'time_iter': 0.03209, 'accuracy': 0.16728, 'f1': 0.04777, 'accuracy-SBM': 0.16667, 'auc': 0.49964}
+2025-07-05 04:20:03,898 - INFO - > Epoch 50: took 59.5s (avg 61.5s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:20:59,515 - INFO - train: {'epoch': 51, 'time_epoch': 55.31761, 'eta': 2719.73781, 'eta_hours': 0.75548, 'loss': 1.7918314, 'lr': 0.00052479, 'params': 385126, 'time_iter': 0.08851, 'accuracy': 0.16707, 'f1': 0.08707, 'accuracy-SBM': 0.16682, 'auc': 0.50015}
+2025-07-05 04:21:01,589 - INFO - val: {'epoch': 51, 'time_epoch': 2.02871, 'loss': 1.79179284, 'lr': 0, 'params': 385126, 'time_iter': 0.0322, 'accuracy': 0.17091, 'f1': 0.04865, 'accuracy-SBM': 0.16667, 'auc': 0.5005}
+2025-07-05 04:21:03,664 - INFO - test: {'epoch': 51, 'time_epoch': 2.04292, 'loss': 1.79184277, 'lr': 0, 'params': 385126, 'time_iter': 0.03243, 'accuracy': 0.16709, 'f1': 0.04772, 'accuracy-SBM': 0.16667, 'auc': 0.50023}
+2025-07-05 04:21:03,671 - INFO - > Epoch 51: took 59.8s (avg 61.5s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:21:59,760 - INFO - train: {'epoch': 52, 'time_epoch': 55.3877, 'eta': 2661.94727, 'eta_hours': 0.73943, 'loss': 1.79208857, 'lr': 0.00050827, 'params': 385126, 'time_iter': 0.08862, 'accuracy': 0.16694, 'f1': 0.09748, 'accuracy-SBM': 0.16689, 'auc': 0.49962}
+2025-07-05 04:22:01,829 - INFO - val: {'epoch': 52, 'time_epoch': 2.02328, 'loss': 1.79192927, 'lr': 0, 'params': 385126, 'time_iter': 0.03212, 'accuracy': 0.16714, 'f1': 0.04774, 'accuracy-SBM': 0.16667, 'auc': 0.50009}
+2025-07-05 04:22:03,869 - INFO - test: {'epoch': 52, 'time_epoch': 2.00807, 'loss': 1.79206849, 'lr': 0, 'params': 385126, 'time_iter': 0.03187, 'accuracy': 0.16728, 'f1': 0.04777, 'accuracy-SBM': 0.16667, 'auc': 0.50047}
+2025-07-05 04:22:03,872 - INFO - > Epoch 52: took 60.2s (avg 61.5s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:22:59,428 - INFO - train: {'epoch': 53, 'time_epoch': 54.97028, 'eta': 2603.89014, 'eta_hours': 0.7233, 'loss': 1.79209443, 'lr': 0.00049173, 'params': 385126, 'time_iter': 0.08795, 'accuracy': 0.16687, 'f1': 0.11444, 'accuracy-SBM': 0.16685, 'auc': 0.50011}
+2025-07-05 04:23:01,545 - INFO - val: {'epoch': 53, 'time_epoch': 2.07201, 'loss': 1.79200503, 'lr': 0, 'params': 385126, 'time_iter': 0.03289, 'accuracy': 0.16804, 'f1': 0.04796, 'accuracy-SBM': 0.16667, 'auc': 0.50067}
+2025-07-05 04:23:03,672 - INFO - test: {'epoch': 53, 'time_epoch': 2.09123, 'loss': 1.79195524, 'lr': 0, 'params': 385126, 'time_iter': 0.03319, 'accuracy': 0.16942, 'f1': 0.04829, 'accuracy-SBM': 0.16667, 'auc': 0.50143}
+2025-07-05 04:23:03,681 - INFO - > Epoch 53: took 59.8s (avg 61.4s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:23:58,923 - INFO - train: {'epoch': 54, 'time_epoch': 54.74702, 'eta': 2545.7626, 'eta_hours': 0.70716, 'loss': 1.7919833, 'lr': 0.00047521, 'params': 385126, 'time_iter': 0.0876, 'accuracy': 0.16688, 'f1': 0.08383, 'accuracy-SBM': 0.16684, 'auc': 0.49976}
+2025-07-05 04:24:01,011 - INFO - val: {'epoch': 54, 'time_epoch': 2.0411, 'loss': 1.79182752, 'lr': 0, 'params': 385126, 'time_iter': 0.0324, 'accuracy': 0.16478, 'f1': 0.04716, 'accuracy-SBM': 0.16667, 'auc': 0.50073}
+2025-07-05 04:24:03,112 - INFO - test: {'epoch': 54, 'time_epoch': 2.06885, 'loss': 1.79180664, 'lr': 0, 'params': 385126, 'time_iter': 0.03284, 'accuracy': 0.16548, 'f1': 0.04733, 'accuracy-SBM': 0.16667, 'auc': 0.50024}
+2025-07-05 04:24:03,115 - INFO - > Epoch 54: took 59.4s (avg 61.4s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:24:58,347 - INFO - train: {'epoch': 55, 'time_epoch': 54.98543, 'eta': 2487.94311, 'eta_hours': 0.6911, 'loss': 1.79190762, 'lr': 0.00045871, 'params': 385126, 'time_iter': 0.08798, 'accuracy': 0.16729, 'f1': 0.11291, 'accuracy-SBM': 0.16717, 'auc': 0.49982}
+2025-07-05 04:25:00,406 - INFO - val: {'epoch': 55, 'time_epoch': 2.01418, 'loss': 1.79209601, 'lr': 0, 'params': 385126, 'time_iter': 0.03197, 'accuracy': 0.16478, 'f1': 0.04716, 'accuracy-SBM': 0.16667, 'auc': 0.49949}
+2025-07-05 04:25:02,446 - INFO - test: {'epoch': 55, 'time_epoch': 2.00538, 'loss': 1.79201964, 'lr': 0, 'params': 385126, 'time_iter': 0.03183, 'accuracy': 0.16548, 'f1': 0.04733, 'accuracy-SBM': 0.16667, 'auc': 0.49901}
+2025-07-05 04:25:02,448 - INFO - > Epoch 55: took 59.3s (avg 61.4s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:25:57,884 - INFO - train: {'epoch': 56, 'time_epoch': 54.90291, 'eta': 2430.16081, 'eta_hours': 0.67504, 'loss': 1.7919246, 'lr': 0.00044226, 'params': 385126, 'time_iter': 0.08784, 'accuracy': 0.16661, 'f1': 0.05618, 'accuracy-SBM': 0.1665, 'auc': 0.50019}
+2025-07-05 04:25:59,910 - INFO - val: {'epoch': 56, 'time_epoch': 1.98236, 'loss': 1.79181855, 'lr': 0, 'params': 385126, 'time_iter': 0.03147, 'accuracy': 0.16478, 'f1': 0.04716, 'accuracy-SBM': 0.16667, 'auc': 0.50301}
+2025-07-05 04:26:01,932 - INFO - test: {'epoch': 56, 'time_epoch': 1.98971, 'loss': 1.79181827, 'lr': 0, 'params': 385126, 'time_iter': 0.03158, 'accuracy': 0.16548, 'f1': 0.04733, 'accuracy-SBM': 0.16667, 'auc': 0.50057}
+2025-07-05 04:26:01,933 - INFO - > Epoch 56: took 59.5s (avg 61.3s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:26:57,371 - INFO - train: {'epoch': 57, 'time_epoch': 55.04712, 'eta': 2372.58223, 'eta_hours': 0.65905, 'loss': 1.791897, 'lr': 0.00042587, 'params': 385126, 'time_iter': 0.08808, 'accuracy': 0.16869, 'f1': 0.12766, 'accuracy-SBM': 0.16867, 'auc': 0.50063}
+2025-07-05 04:26:59,421 - INFO - val: {'epoch': 57, 'time_epoch': 2.00256, 'loss': 1.79182874, 'lr': 0, 'params': 385126, 'time_iter': 0.03179, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.50272}
+2025-07-05 04:27:01,466 - INFO - test: {'epoch': 57, 'time_epoch': 2.01014, 'loss': 1.79178698, 'lr': 0, 'params': 385126, 'time_iter': 0.03191, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.50206}
+2025-07-05 04:27:01,469 - INFO - > Epoch 57: took 59.5s (avg 61.3s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:27:56,594 - INFO - train: {'epoch': 58, 'time_epoch': 54.38788, 'eta': 2314.63134, 'eta_hours': 0.64295, 'loss': 1.79183528, 'lr': 0.00040956, 'params': 385126, 'time_iter': 0.08702, 'accuracy': 0.16628, 'f1': 0.09171, 'accuracy-SBM': 0.16633, 'auc': 0.49847}
+2025-07-05 04:27:58,634 - INFO - val: {'epoch': 58, 'time_epoch': 1.99376, 'loss': 1.7918501, 'lr': 0, 'params': 385126, 'time_iter': 0.03165, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.49778}
+2025-07-05 04:28:00,680 - INFO - test: {'epoch': 58, 'time_epoch': 2.01336, 'loss': 1.79179209, 'lr': 0, 'params': 385126, 'time_iter': 0.03196, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.50116}
+2025-07-05 04:28:00,683 - INFO - > Epoch 58: took 59.2s (avg 61.3s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:28:55,078 - INFO - train: {'epoch': 59, 'time_epoch': 53.8501, 'eta': 2256.4407, 'eta_hours': 0.62679, 'loss': 1.79204437, 'lr': 0.00039335, 'params': 385126, 'time_iter': 0.08616, 'accuracy': 0.1662, 'f1': 0.08978, 'accuracy-SBM': 0.16636, 'auc': 0.4985}
+2025-07-05 04:28:57,105 - INFO - val: {'epoch': 59, 'time_epoch': 1.98329, 'loss': 1.79202845, 'lr': 0, 'params': 385126, 'time_iter': 0.03148, 'accuracy': 0.16599, 'f1': 0.04745, 'accuracy-SBM': 0.16667, 'auc': 0.49904}
+2025-07-05 04:28:59,094 - INFO - test: {'epoch': 59, 'time_epoch': 1.95841, 'loss': 1.79206449, 'lr': 0, 'params': 385126, 'time_iter': 0.03109, 'accuracy': 0.16452, 'f1': 0.04709, 'accuracy-SBM': 0.16667, 'auc': 0.49907}
+2025-07-05 04:28:59,096 - INFO - > Epoch 59: took 58.4s (avg 61.2s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:29:53,307 - INFO - train: {'epoch': 60, 'time_epoch': 53.88428, 'eta': 2198.41423, 'eta_hours': 0.61067, 'loss': 1.79193845, 'lr': 0.00037726, 'params': 385126, 'time_iter': 0.08621, 'accuracy': 0.16656, 'f1': 0.1183, 'accuracy-SBM': 0.16666, 'auc': 0.50029}
+2025-07-05 04:29:55,326 - INFO - val: {'epoch': 60, 'time_epoch': 1.97394, 'loss': 1.7922603, 'lr': 0, 'params': 385126, 'time_iter': 0.03133, 'accuracy': 0.16714, 'f1': 0.04774, 'accuracy-SBM': 0.16667, 'auc': 0.49992}
+2025-07-05 04:29:57,355 - INFO - test: {'epoch': 60, 'time_epoch': 1.99693, 'loss': 1.79214221, 'lr': 0, 'params': 385126, 'time_iter': 0.0317, 'accuracy': 0.16728, 'f1': 0.04777, 'accuracy-SBM': 0.16667, 'auc': 0.50171}
+2025-07-05 04:29:57,366 - INFO - > Epoch 60: took 58.3s (avg 61.2s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:30:51,353 - INFO - train: {'epoch': 61, 'time_epoch': 53.44959, 'eta': 2140.25495, 'eta_hours': 0.59452, 'loss': 1.79189915, 'lr': 0.0003613, 'params': 385126, 'time_iter': 0.08552, 'accuracy': 0.16616, 'f1': 0.10624, 'accuracy-SBM': 0.16622, 'auc': 0.49997}
+2025-07-05 04:30:53,375 - INFO - val: {'epoch': 61, 'time_epoch': 1.97498, 'loss': 1.79179458, 'lr': 0, 'params': 385126, 'time_iter': 0.03135, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.50056}
+2025-07-05 04:30:55,388 - INFO - test: {'epoch': 61, 'time_epoch': 1.98033, 'loss': 1.79180764, 'lr': 0, 'params': 385126, 'time_iter': 0.03143, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.50044}
+2025-07-05 04:30:55,390 - INFO - > Epoch 61: took 58.0s (avg 61.1s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:31:49,023 - INFO - train: {'epoch': 62, 'time_epoch': 53.39578, 'eta': 2082.21359, 'eta_hours': 0.57839, 'loss': 1.79186751, 'lr': 0.00034549, 'params': 385126, 'time_iter': 0.08543, 'accuracy': 0.16671, 'f1': 0.12024, 'accuracy-SBM': 0.16678, 'auc': 0.49977}
+2025-07-05 04:31:51,048 - INFO - val: {'epoch': 62, 'time_epoch': 1.97866, 'loss': 1.7918861, 'lr': 0, 'params': 385126, 'time_iter': 0.03141, 'accuracy': 0.16714, 'f1': 0.04774, 'accuracy-SBM': 0.16667, 'auc': 0.50009}
+2025-07-05 04:31:53,113 - INFO - test: {'epoch': 62, 'time_epoch': 2.03147, 'loss': 1.79185243, 'lr': 0, 'params': 385126, 'time_iter': 0.03225, 'accuracy': 0.16728, 'f1': 0.04777, 'accuracy-SBM': 0.16667, 'auc': 0.49996}
+2025-07-05 04:31:53,115 - INFO - > Epoch 62: took 57.7s (avg 61.1s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:32:47,151 - INFO - train: {'epoch': 63, 'time_epoch': 53.68447, 'eta': 2024.47978, 'eta_hours': 0.56236, 'loss': 1.79187992, 'lr': 0.00032985, 'params': 385126, 'time_iter': 0.0859, 'accuracy': 0.16582, 'f1': 0.1381, 'accuracy-SBM': 0.16575, 'auc': 0.49924}
+2025-07-05 04:32:49,138 - INFO - val: {'epoch': 63, 'time_epoch': 1.94067, 'loss': 1.79173411, 'lr': 0, 'params': 385126, 'time_iter': 0.0308, 'accuracy': 0.17091, 'f1': 0.04865, 'accuracy-SBM': 0.16667, 'auc': 0.50004}
+2025-07-05 04:32:51,213 - INFO - test: {'epoch': 63, 'time_epoch': 2.04114, 'loss': 1.79178971, 'lr': 0, 'params': 385126, 'time_iter': 0.0324, 'accuracy': 0.16709, 'f1': 0.04772, 'accuracy-SBM': 0.16667, 'auc': 0.50037}
+2025-07-05 04:32:51,220 - INFO - > Epoch 63: took 58.1s (avg 61.0s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:33:47,137 - INFO - train: {'epoch': 64, 'time_epoch': 55.57271, 'eta': 1967.88732, 'eta_hours': 0.54664, 'loss': 1.79186418, 'lr': 0.0003144, 'params': 385126, 'time_iter': 0.08892, 'accuracy': 0.16665, 'f1': 0.09862, 'accuracy-SBM': 0.1665, 'auc': 0.49992}
+2025-07-05 04:33:49,204 - INFO - val: {'epoch': 64, 'time_epoch': 2.01236, 'loss': 1.79174796, 'lr': 0, 'params': 385126, 'time_iter': 0.03194, 'accuracy': 0.16804, 'f1': 0.04796, 'accuracy-SBM': 0.16667, 'auc': 0.49993}
+2025-07-05 04:33:51,157 - INFO - test: {'epoch': 64, 'time_epoch': 1.92003, 'loss': 1.79177753, 'lr': 0, 'params': 385126, 'time_iter': 0.03048, 'accuracy': 0.16942, 'f1': 0.04829, 'accuracy-SBM': 0.16667, 'auc': 0.49996}
+2025-07-05 04:33:51,159 - INFO - > Epoch 64: took 59.9s (avg 61.0s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:34:48,138 - INFO - train: {'epoch': 65, 'time_epoch': 56.7442, 'eta': 1911.92925, 'eta_hours': 0.53109, 'loss': 1.79184362, 'lr': 0.00029915, 'params': 385126, 'time_iter': 0.09079, 'accuracy': 0.16641, 'f1': 0.0678, 'accuracy-SBM': 0.16645, 'auc': 0.49958}
+2025-07-05 04:34:50,113 - INFO - val: {'epoch': 65, 'time_epoch': 1.92136, 'loss': 1.79176415, 'lr': 0, 'params': 385126, 'time_iter': 0.0305, 'accuracy': 0.16714, 'f1': 0.04774, 'accuracy-SBM': 0.16667, 'auc': 0.50018}
+2025-07-05 04:34:52,251 - INFO - test: {'epoch': 65, 'time_epoch': 2.10556, 'loss': 1.7917701, 'lr': 0, 'params': 385126, 'time_iter': 0.03342, 'accuracy': 0.16728, 'f1': 0.04777, 'accuracy-SBM': 0.16667, 'auc': 0.49963}
+2025-07-05 04:34:52,253 - INFO - > Epoch 65: took 61.1s (avg 61.0s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:35:49,202 - INFO - train: {'epoch': 66, 'time_epoch': 56.53891, 'eta': 1855.8466, 'eta_hours': 0.51551, 'loss': 1.79185907, 'lr': 0.00028412, 'params': 385126, 'time_iter': 0.09046, 'accuracy': 0.16641, 'f1': 0.08319, 'accuracy-SBM': 0.16644, 'auc': 0.4987}
+2025-07-05 04:35:51,251 - INFO - val: {'epoch': 66, 'time_epoch': 2.00421, 'loss': 1.7917604, 'lr': 0, 'params': 385126, 'time_iter': 0.03181, 'accuracy': 0.16714, 'f1': 0.04774, 'accuracy-SBM': 0.16667, 'auc': 0.49945}
+2025-07-05 04:35:53,298 - INFO - test: {'epoch': 66, 'time_epoch': 2.01208, 'loss': 1.79178291, 'lr': 0, 'params': 385126, 'time_iter': 0.03194, 'accuracy': 0.16728, 'f1': 0.04777, 'accuracy-SBM': 0.16667, 'auc': 0.50101}
+2025-07-05 04:35:53,302 - INFO - > Epoch 66: took 61.0s (avg 61.0s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:36:51,018 - INFO - train: {'epoch': 67, 'time_epoch': 56.94375, 'eta': 1799.94105, 'eta_hours': 0.49998, 'loss': 1.79185366, 'lr': 0.00026933, 'params': 385126, 'time_iter': 0.09111, 'accuracy': 0.16579, 'f1': 0.09409, 'accuracy-SBM': 0.16583, 'auc': 0.49861}
+2025-07-05 04:36:53,028 - INFO - val: {'epoch': 67, 'time_epoch': 1.96218, 'loss': 1.79176402, 'lr': 0, 'params': 385126, 'time_iter': 0.03115, 'accuracy': 0.16714, 'f1': 0.04774, 'accuracy-SBM': 0.16667, 'auc': 0.50005}
+2025-07-05 04:36:55,050 - INFO - test: {'epoch': 67, 'time_epoch': 1.97276, 'loss': 1.79177112, 'lr': 0, 'params': 385126, 'time_iter': 0.03131, 'accuracy': 0.16728, 'f1': 0.04777, 'accuracy-SBM': 0.16667, 'auc': 0.49991}
+2025-07-05 04:36:55,052 - INFO - > Epoch 67: took 61.7s (avg 61.0s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:37:51,775 - INFO - train: {'epoch': 68, 'time_epoch': 56.27918, 'eta': 1743.70683, 'eta_hours': 0.48436, 'loss': 1.79180578, 'lr': 0.00025479, 'params': 385126, 'time_iter': 0.09005, 'accuracy': 0.16776, 'f1': 0.10933, 'accuracy-SBM': 0.16765, 'auc': 0.50062}
+2025-07-05 04:37:53,830 - INFO - val: {'epoch': 68, 'time_epoch': 2.01093, 'loss': 1.79169838, 'lr': 0, 'params': 385126, 'time_iter': 0.03192, 'accuracy': 0.17091, 'f1': 0.04865, 'accuracy-SBM': 0.16667, 'auc': 0.49906}
+2025-07-05 04:37:55,842 - INFO - test: {'epoch': 68, 'time_epoch': 1.98003, 'loss': 1.79180179, 'lr': 0, 'params': 385126, 'time_iter': 0.03143, 'accuracy': 0.16709, 'f1': 0.04772, 'accuracy-SBM': 0.16667, 'auc': 0.50086}
+2025-07-05 04:37:55,845 - INFO - > Epoch 68: took 60.8s (avg 61.0s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:38:51,384 - INFO - train: {'epoch': 69, 'time_epoch': 55.25863, 'eta': 1687.03395, 'eta_hours': 0.46862, 'loss': 1.7918167, 'lr': 0.00024052, 'params': 385126, 'time_iter': 0.08841, 'accuracy': 0.16645, 'f1': 0.07539, 'accuracy-SBM': 0.16622, 'auc': 0.49908}
+2025-07-05 04:38:53,689 - INFO - val: {'epoch': 69, 'time_epoch': 2.2564, 'loss': 1.79171034, 'lr': 0, 'params': 385126, 'time_iter': 0.03582, 'accuracy': 0.17091, 'f1': 0.04865, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 04:38:55,857 - INFO - test: {'epoch': 69, 'time_epoch': 2.13636, 'loss': 1.79177116, 'lr': 0, 'params': 385126, 'time_iter': 0.03391, 'accuracy': 0.16709, 'f1': 0.04772, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 04:38:55,860 - INFO - > Epoch 69: took 60.0s (avg 61.0s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:39:51,093 - INFO - train: {'epoch': 70, 'time_epoch': 54.8401, 'eta': 1630.22995, 'eta_hours': 0.45284, 'loss': 1.79181411, 'lr': 0.00022653, 'params': 385126, 'time_iter': 0.08774, 'accuracy': 0.16584, 'f1': 0.1009, 'accuracy-SBM': 0.16584, 'auc': 0.49911}
+2025-07-05 04:39:53,225 - INFO - val: {'epoch': 70, 'time_epoch': 2.08242, 'loss': 1.79172835, 'lr': 0, 'params': 385126, 'time_iter': 0.03305, 'accuracy': 0.16804, 'f1': 0.04796, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 04:39:55,306 - INFO - test: {'epoch': 70, 'time_epoch': 2.0496, 'loss': 1.79175685, 'lr': 0, 'params': 385126, 'time_iter': 0.03253, 'accuracy': 0.16942, 'f1': 0.04829, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 04:39:55,308 - INFO - > Epoch 70: took 59.4s (avg 61.0s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:40:51,112 - INFO - train: {'epoch': 71, 'time_epoch': 55.2693, 'eta': 1573.64742, 'eta_hours': 0.43712, 'loss': 1.7919184, 'lr': 0.00021284, 'params': 385126, 'time_iter': 0.08843, 'accuracy': 0.16649, 'f1': 0.05005, 'accuracy-SBM': 0.16653, 'auc': 0.49931}
+2025-07-05 04:40:53,134 - INFO - val: {'epoch': 71, 'time_epoch': 1.97946, 'loss': 1.79194095, 'lr': 0, 'params': 385126, 'time_iter': 0.03142, 'accuracy': 0.16804, 'f1': 0.04796, 'accuracy-SBM': 0.16667, 'auc': 0.49971}
+2025-07-05 04:40:55,156 - INFO - test: {'epoch': 71, 'time_epoch': 1.9892, 'loss': 1.79187562, 'lr': 0, 'params': 385126, 'time_iter': 0.03157, 'accuracy': 0.16942, 'f1': 0.04829, 'accuracy-SBM': 0.16667, 'auc': 0.49952}
+2025-07-05 04:40:55,157 - INFO - > Epoch 71: took 59.8s (avg 61.0s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:41:50,698 - INFO - train: {'epoch': 72, 'time_epoch': 55.31742, 'eta': 1517.11867, 'eta_hours': 0.42142, 'loss': 1.79202003, 'lr': 0.00019946, 'params': 385126, 'time_iter': 0.08851, 'accuracy': 0.16663, 'f1': 0.04761, 'accuracy-SBM': 0.16667, 'auc': 0.49915}
+2025-07-05 04:41:52,753 - INFO - val: {'epoch': 72, 'time_epoch': 2.01089, 'loss': 1.79202447, 'lr': 0, 'params': 385126, 'time_iter': 0.03192, 'accuracy': 0.16804, 'f1': 0.04796, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 04:41:54,797 - INFO - test: {'epoch': 72, 'time_epoch': 2.01036, 'loss': 1.79196915, 'lr': 0, 'params': 385126, 'time_iter': 0.03191, 'accuracy': 0.16942, 'f1': 0.04829, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 04:41:54,799 - INFO - > Epoch 72: took 59.6s (avg 60.9s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:42:49,720 - INFO - train: {'epoch': 73, 'time_epoch': 54.67178, 'eta': 1460.3958, 'eta_hours': 0.40567, 'loss': 1.79213542, 'lr': 0.00018641, 'params': 385126, 'time_iter': 0.08747, 'accuracy': 0.16663, 'f1': 0.04761, 'accuracy-SBM': 0.16667, 'auc': 0.50087}
+2025-07-05 04:42:51,822 - INFO - val: {'epoch': 73, 'time_epoch': 2.05781, 'loss': 1.79194017, 'lr': 0, 'params': 385126, 'time_iter': 0.03266, 'accuracy': 0.16804, 'f1': 0.04796, 'accuracy-SBM': 0.16667, 'auc': 0.49986}
+2025-07-05 04:42:53,817 - INFO - test: {'epoch': 73, 'time_epoch': 1.96316, 'loss': 1.79186669, 'lr': 0, 'params': 385126, 'time_iter': 0.03116, 'accuracy': 0.16942, 'f1': 0.04829, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 04:42:53,830 - INFO - > Epoch 73: took 59.0s (avg 60.9s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:43:50,554 - INFO - train: {'epoch': 74, 'time_epoch': 56.27985, 'eta': 1404.26366, 'eta_hours': 0.39007, 'loss': 1.79204652, 'lr': 0.00017371, 'params': 385126, 'time_iter': 0.09005, 'accuracy': 0.16663, 'f1': 0.04761, 'accuracy-SBM': 0.16667, 'auc': 0.49993}
+2025-07-05 04:43:53,041 - INFO - val: {'epoch': 74, 'time_epoch': 2.42854, 'loss': 1.792031, 'lr': 0, 'params': 385126, 'time_iter': 0.03855, 'accuracy': 0.16804, 'f1': 0.04796, 'accuracy-SBM': 0.16667, 'auc': 0.49972}
+2025-07-05 04:43:55,601 - INFO - test: {'epoch': 74, 'time_epoch': 2.50608, 'loss': 1.79188596, 'lr': 0, 'params': 385126, 'time_iter': 0.03978, 'accuracy': 0.16942, 'f1': 0.04829, 'accuracy-SBM': 0.16667, 'auc': 0.50005}
+2025-07-05 04:43:55,604 - INFO - > Epoch 74: took 61.8s (avg 60.9s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:44:54,435 - INFO - train: {'epoch': 75, 'time_epoch': 58.4863, 'eta': 1348.82441, 'eta_hours': 0.37467, 'loss': 1.79195299, 'lr': 0.00016136, 'params': 385126, 'time_iter': 0.09358, 'accuracy': 0.16663, 'f1': 0.04761, 'accuracy-SBM': 0.16667, 'auc': 0.49974}
+2025-07-05 04:44:56,456 - INFO - val: {'epoch': 75, 'time_epoch': 1.97787, 'loss': 1.79175093, 'lr': 0, 'params': 385126, 'time_iter': 0.03139, 'accuracy': 0.16804, 'f1': 0.04796, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 04:44:58,522 - INFO - test: {'epoch': 75, 'time_epoch': 2.03219, 'loss': 1.79176235, 'lr': 0, 'params': 385126, 'time_iter': 0.03226, 'accuracy': 0.16942, 'f1': 0.04829, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 04:44:58,530 - INFO - > Epoch 75: took 62.9s (avg 61.0s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:45:54,774 - INFO - train: {'epoch': 76, 'time_epoch': 55.97262, 'eta': 1292.55517, 'eta_hours': 0.35904, 'loss': 1.79186672, 'lr': 0.00014938, 'params': 385126, 'time_iter': 0.08956, 'accuracy': 0.16663, 'f1': 0.04761, 'accuracy-SBM': 0.16667, 'auc': 0.49981}
+2025-07-05 04:45:56,781 - INFO - val: {'epoch': 76, 'time_epoch': 1.96079, 'loss': 1.79173641, 'lr': 0, 'params': 385126, 'time_iter': 0.03112, 'accuracy': 0.16804, 'f1': 0.04796, 'accuracy-SBM': 0.16667, 'auc': 0.4998}
+2025-07-05 04:45:58,909 - INFO - test: {'epoch': 76, 'time_epoch': 2.08976, 'loss': 1.79177885, 'lr': 0, 'params': 385126, 'time_iter': 0.03317, 'accuracy': 0.16942, 'f1': 0.04829, 'accuracy-SBM': 0.16667, 'auc': 0.49965}
+2025-07-05 04:45:58,912 - INFO - > Epoch 76: took 60.4s (avg 60.9s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:46:52,144 - INFO - train: {'epoch': 77, 'time_epoch': 53.00361, 'eta': 1235.45612, 'eta_hours': 0.34318, 'loss': 1.79187323, 'lr': 0.00013779, 'params': 385126, 'time_iter': 0.08481, 'accuracy': 0.16663, 'f1': 0.04761, 'accuracy-SBM': 0.16667, 'auc': 0.50007}
+2025-07-05 04:46:54,162 - INFO - val: {'epoch': 77, 'time_epoch': 1.97333, 'loss': 1.79179087, 'lr': 0, 'params': 385126, 'time_iter': 0.03132, 'accuracy': 0.16804, 'f1': 0.04796, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 04:46:56,182 - INFO - test: {'epoch': 77, 'time_epoch': 1.98708, 'loss': 1.79178827, 'lr': 0, 'params': 385126, 'time_iter': 0.03154, 'accuracy': 0.16942, 'f1': 0.04829, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 04:46:56,184 - INFO - > Epoch 77: took 57.3s (avg 60.9s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:47:50,254 - INFO - train: {'epoch': 78, 'time_epoch': 53.7174, 'eta': 1178.6505, 'eta_hours': 0.3274, 'loss': 1.79185, 'lr': 0.00012659, 'params': 385126, 'time_iter': 0.08595, 'accuracy': 0.16663, 'f1': 0.04761, 'accuracy-SBM': 0.16667, 'auc': 0.49994}
+2025-07-05 04:47:52,272 - INFO - val: {'epoch': 78, 'time_epoch': 1.97347, 'loss': 1.79179395, 'lr': 0, 'params': 385126, 'time_iter': 0.03132, 'accuracy': 0.16804, 'f1': 0.04796, 'accuracy-SBM': 0.16667, 'auc': 0.49889}
+2025-07-05 04:47:54,295 - INFO - test: {'epoch': 78, 'time_epoch': 1.9914, 'loss': 1.79178429, 'lr': 0, 'params': 385126, 'time_iter': 0.03161, 'accuracy': 0.16942, 'f1': 0.04829, 'accuracy-SBM': 0.16667, 'auc': 0.50008}
+2025-07-05 04:47:54,297 - INFO - > Epoch 78: took 58.1s (avg 60.9s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:48:47,784 - INFO - train: {'epoch': 79, 'time_epoch': 53.25126, 'eta': 1121.80554, 'eta_hours': 0.31161, 'loss': 1.7918445, 'lr': 0.0001158, 'params': 385126, 'time_iter': 0.0852, 'accuracy': 0.16663, 'f1': 0.04761, 'accuracy-SBM': 0.16667, 'auc': 0.49881}
+2025-07-05 04:48:49,788 - INFO - val: {'epoch': 79, 'time_epoch': 1.95882, 'loss': 1.79175738, 'lr': 0, 'params': 385126, 'time_iter': 0.03109, 'accuracy': 0.16804, 'f1': 0.04796, 'accuracy-SBM': 0.16667, 'auc': 0.50033}
+2025-07-05 04:48:51,815 - INFO - test: {'epoch': 79, 'time_epoch': 1.99398, 'loss': 1.79175824, 'lr': 0, 'params': 385126, 'time_iter': 0.03165, 'accuracy': 0.16942, 'f1': 0.04829, 'accuracy-SBM': 0.16667, 'auc': 0.49959}
+2025-07-05 04:48:51,823 - INFO - > Epoch 79: took 57.5s (avg 60.8s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:49:45,449 - INFO - train: {'epoch': 80, 'time_epoch': 53.37617, 'eta': 1065.07862, 'eta_hours': 0.29586, 'loss': 1.79181809, 'lr': 0.00010543, 'params': 385126, 'time_iter': 0.0854, 'accuracy': 0.16562, 'f1': 0.07883, 'accuracy-SBM': 0.16542, 'auc': 0.49989}
+2025-07-05 04:49:47,507 - INFO - val: {'epoch': 80, 'time_epoch': 2.01299, 'loss': 1.79171187, 'lr': 0, 'params': 385126, 'time_iter': 0.03195, 'accuracy': 0.17091, 'f1': 0.04865, 'accuracy-SBM': 0.16667, 'auc': 0.4999}
+2025-07-05 04:49:49,535 - INFO - test: {'epoch': 80, 'time_epoch': 1.99587, 'loss': 1.79175861, 'lr': 0, 'params': 385126, 'time_iter': 0.03168, 'accuracy': 0.16709, 'f1': 0.04772, 'accuracy-SBM': 0.16667, 'auc': 0.49988}
+2025-07-05 04:49:49,537 - INFO - > Epoch 80: took 57.7s (avg 60.8s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:50:44,008 - INFO - train: {'epoch': 81, 'time_epoch': 54.21047, 'eta': 1008.61657, 'eta_hours': 0.28017, 'loss': 1.79180899, 'lr': 9.549e-05, 'params': 385126, 'time_iter': 0.08674, 'accuracy': 0.16695, 'f1': 0.05056, 'accuracy-SBM': 0.16666, 'auc': 0.4991}
+2025-07-05 04:50:46,043 - INFO - val: {'epoch': 81, 'time_epoch': 1.98962, 'loss': 1.79176195, 'lr': 0, 'params': 385126, 'time_iter': 0.03158, 'accuracy': 0.17091, 'f1': 0.04865, 'accuracy-SBM': 0.16667, 'auc': 0.49983}
+2025-07-05 04:50:48,148 - INFO - test: {'epoch': 81, 'time_epoch': 2.06967, 'loss': 1.79177946, 'lr': 0, 'params': 385126, 'time_iter': 0.03285, 'accuracy': 0.16709, 'f1': 0.04772, 'accuracy-SBM': 0.16667, 'auc': 0.49974}
+2025-07-05 04:50:48,150 - INFO - > Epoch 81: took 58.6s (avg 60.8s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:51:44,532 - INFO - train: {'epoch': 82, 'time_epoch': 55.95037, 'eta': 952.56513, 'eta_hours': 0.2646, 'loss': 1.79180221, 'lr': 8.6e-05, 'params': 385126, 'time_iter': 0.08952, 'accuracy': 0.16714, 'f1': 0.08498, 'accuracy-SBM': 0.16703, 'auc': 0.49917}
+2025-07-05 04:51:46,611 - INFO - val: {'epoch': 82, 'time_epoch': 2.03281, 'loss': 1.79178649, 'lr': 0, 'params': 385126, 'time_iter': 0.03227, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 04:51:48,661 - INFO - test: {'epoch': 82, 'time_epoch': 2.01742, 'loss': 1.79176462, 'lr': 0, 'params': 385126, 'time_iter': 0.03202, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 04:51:48,663 - INFO - > Epoch 82: took 60.5s (avg 60.8s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:52:46,949 - INFO - train: {'epoch': 83, 'time_epoch': 57.68679, 'eta': 896.84685, 'eta_hours': 0.24912, 'loss': 1.79179233, 'lr': 7.695e-05, 'params': 385126, 'time_iter': 0.0923, 'accuracy': 0.16653, 'f1': 0.04961, 'accuracy-SBM': 0.1666, 'auc': 0.49937}
+2025-07-05 04:52:49,017 - INFO - val: {'epoch': 83, 'time_epoch': 2.02184, 'loss': 1.79178407, 'lr': 0, 'params': 385126, 'time_iter': 0.03209, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.4999}
+2025-07-05 04:52:51,108 - INFO - test: {'epoch': 83, 'time_epoch': 2.04806, 'loss': 1.79176527, 'lr': 0, 'params': 385126, 'time_iter': 0.03251, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.50008}
+2025-07-05 04:52:51,111 - INFO - > Epoch 83: took 62.4s (avg 60.8s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:53:45,176 - INFO - train: {'epoch': 84, 'time_epoch': 53.49523, 'eta': 840.34257, 'eta_hours': 0.23343, 'loss': 1.79182269, 'lr': 6.837e-05, 'params': 385126, 'time_iter': 0.08559, 'accuracy': 0.16661, 'f1': 0.04879, 'accuracy-SBM': 0.16668, 'auc': 0.50027}
+2025-07-05 04:53:47,211 - INFO - val: {'epoch': 84, 'time_epoch': 1.99146, 'loss': 1.79183708, 'lr': 0, 'params': 385126, 'time_iter': 0.03161, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.49997}
+2025-07-05 04:53:49,263 - INFO - test: {'epoch': 84, 'time_epoch': 2.02117, 'loss': 1.79182071, 'lr': 0, 'params': 385126, 'time_iter': 0.03208, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.49983}
+2025-07-05 04:53:49,265 - INFO - > Epoch 84: took 58.2s (avg 60.7s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:54:43,450 - INFO - train: {'epoch': 85, 'time_epoch': 53.64661, 'eta': 783.9329, 'eta_hours': 0.21776, 'loss': 1.79183609, 'lr': 6.026e-05, 'params': 385126, 'time_iter': 0.08583, 'accuracy': 0.1666, 'f1': 0.0476, 'accuracy-SBM': 0.16667, 'auc': 0.50008}
+2025-07-05 04:54:45,431 - INFO - val: {'epoch': 85, 'time_epoch': 1.93811, 'loss': 1.7918085, 'lr': 0, 'params': 385126, 'time_iter': 0.03076, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.4998}
+2025-07-05 04:54:47,427 - INFO - test: {'epoch': 85, 'time_epoch': 1.96184, 'loss': 1.79179165, 'lr': 0, 'params': 385126, 'time_iter': 0.03114, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.50006}
+2025-07-05 04:54:47,433 - INFO - > Epoch 85: took 58.2s (avg 60.7s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:55:41,401 - INFO - train: {'epoch': 86, 'time_epoch': 53.42781, 'eta': 727.55406, 'eta_hours': 0.2021, 'loss': 1.79179004, 'lr': 5.264e-05, 'params': 385126, 'time_iter': 0.08548, 'accuracy': 0.16659, 'f1': 0.0477, 'accuracy-SBM': 0.16666, 'auc': 0.50041}
+2025-07-05 04:55:43,430 - INFO - val: {'epoch': 86, 'time_epoch': 1.98297, 'loss': 1.7917895, 'lr': 0, 'params': 385126, 'time_iter': 0.03148, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.4995}
+2025-07-05 04:55:45,656 - INFO - test: {'epoch': 86, 'time_epoch': 2.1933, 'loss': 1.79178411, 'lr': 0, 'params': 385126, 'time_iter': 0.03481, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.50042}
+2025-07-05 04:55:45,658 - INFO - > Epoch 86: took 58.2s (avg 60.7s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:56:39,710 - INFO - train: {'epoch': 87, 'time_epoch': 53.35814, 'eta': 671.23279, 'eta_hours': 0.18645, 'loss': 1.79179965, 'lr': 4.55e-05, 'params': 385126, 'time_iter': 0.08537, 'accuracy': 0.16661, 'f1': 0.04836, 'accuracy-SBM': 0.16668, 'auc': 0.49976}
+2025-07-05 04:56:41,762 - INFO - val: {'epoch': 87, 'time_epoch': 2.0062, 'loss': 1.79180285, 'lr': 0, 'params': 385126, 'time_iter': 0.03184, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.49887}
+2025-07-05 04:56:44,014 - INFO - test: {'epoch': 87, 'time_epoch': 2.21973, 'loss': 1.79179341, 'lr': 0, 'params': 385126, 'time_iter': 0.03523, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.50018}
+2025-07-05 04:56:44,016 - INFO - > Epoch 87: took 58.4s (avg 60.7s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:57:38,210 - INFO - train: {'epoch': 88, 'time_epoch': 53.62653, 'eta': 615.01127, 'eta_hours': 0.17084, 'loss': 1.7918033, 'lr': 3.886e-05, 'params': 385126, 'time_iter': 0.0858, 'accuracy': 0.1666, 'f1': 0.04984, 'accuracy-SBM': 0.16667, 'auc': 0.50004}
+2025-07-05 04:57:40,254 - INFO - val: {'epoch': 88, 'time_epoch': 1.99846, 'loss': 1.79179472, 'lr': 0, 'params': 385126, 'time_iter': 0.03172, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.49974}
+2025-07-05 04:57:42,297 - INFO - test: {'epoch': 88, 'time_epoch': 2.00903, 'loss': 1.79178908, 'lr': 0, 'params': 385126, 'time_iter': 0.03189, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.49995}
+2025-07-05 04:57:42,298 - INFO - > Epoch 88: took 58.3s (avg 60.6s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:58:36,351 - INFO - train: {'epoch': 89, 'time_epoch': 53.27648, 'eta': 558.80853, 'eta_hours': 0.15522, 'loss': 1.7917934, 'lr': 3.272e-05, 'params': 385126, 'time_iter': 0.08524, 'accuracy': 0.1666, 'f1': 0.04769, 'accuracy-SBM': 0.16667, 'auc': 0.50015}
+2025-07-05 04:58:38,349 - INFO - val: {'epoch': 89, 'time_epoch': 1.95481, 'loss': 1.79179674, 'lr': 0, 'params': 385126, 'time_iter': 0.03103, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 04:58:40,333 - INFO - test: {'epoch': 89, 'time_epoch': 1.93808, 'loss': 1.7917845, 'lr': 0, 'params': 385126, 'time_iter': 0.03076, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 04:58:40,335 - INFO - > Epoch 89: took 58.0s (avg 60.6s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 04:59:34,053 - INFO - train: {'epoch': 90, 'time_epoch': 53.19151, 'eta': 502.6617, 'eta_hours': 0.13963, 'loss': 1.79178311, 'lr': 2.709e-05, 'params': 385126, 'time_iter': 0.08511, 'accuracy': 0.1666, 'f1': 0.0476, 'accuracy-SBM': 0.16667, 'auc': 0.50063}
+2025-07-05 04:59:36,048 - INFO - val: {'epoch': 90, 'time_epoch': 1.95133, 'loss': 1.79179438, 'lr': 0, 'params': 385126, 'time_iter': 0.03097, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.49989}
+2025-07-05 04:59:38,029 - INFO - test: {'epoch': 90, 'time_epoch': 1.94959, 'loss': 1.79178153, 'lr': 0, 'params': 385126, 'time_iter': 0.03095, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.49915}
+2025-07-05 04:59:38,031 - INFO - > Epoch 90: took 57.7s (avg 60.6s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 05:00:32,538 - INFO - train: {'epoch': 91, 'time_epoch': 53.83822, 'eta': 446.63535, 'eta_hours': 0.12407, 'loss': 1.79179216, 'lr': 2.198e-05, 'params': 385126, 'time_iter': 0.08614, 'accuracy': 0.1666, 'f1': 0.0476, 'accuracy-SBM': 0.16667, 'auc': 0.49978}
+2025-07-05 05:00:34,599 - INFO - val: {'epoch': 91, 'time_epoch': 2.0106, 'loss': 1.79179227, 'lr': 0, 'params': 385126, 'time_iter': 0.03191, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 05:00:36,633 - INFO - test: {'epoch': 91, 'time_epoch': 1.99993, 'loss': 1.79177828, 'lr': 0, 'params': 385126, 'time_iter': 0.03174, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 05:00:36,635 - INFO - > Epoch 91: took 58.6s (avg 60.5s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 05:01:30,755 - INFO - train: {'epoch': 92, 'time_epoch': 53.53084, 'eta': 390.63292, 'eta_hours': 0.10851, 'loss': 1.79178215, 'lr': 1.74e-05, 'params': 385126, 'time_iter': 0.08565, 'accuracy': 0.16659, 'f1': 0.04763, 'accuracy-SBM': 0.16666, 'auc': 0.49924}
+2025-07-05 05:01:32,815 - INFO - val: {'epoch': 92, 'time_epoch': 2.0142, 'loss': 1.79178275, 'lr': 0, 'params': 385126, 'time_iter': 0.03197, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.50018}
+2025-07-05 05:01:35,064 - INFO - test: {'epoch': 92, 'time_epoch': 2.21635, 'loss': 1.79177519, 'lr': 0, 'params': 385126, 'time_iter': 0.03518, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.50028}
+2025-07-05 05:01:35,065 - INFO - > Epoch 92: took 58.4s (avg 60.5s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 05:02:29,113 - INFO - train: {'epoch': 93, 'time_epoch': 53.44446, 'eta': 334.67756, 'eta_hours': 0.09297, 'loss': 1.79177944, 'lr': 1.334e-05, 'params': 385126, 'time_iter': 0.08551, 'accuracy': 0.16658, 'f1': 0.0495, 'accuracy-SBM': 0.16665, 'auc': 0.49893}
+2025-07-05 05:02:31,151 - INFO - val: {'epoch': 93, 'time_epoch': 1.99476, 'loss': 1.79178207, 'lr': 0, 'params': 385126, 'time_iter': 0.03166, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 05:02:33,124 - INFO - test: {'epoch': 93, 'time_epoch': 1.94244, 'loss': 1.79177571, 'lr': 0, 'params': 385126, 'time_iter': 0.03083, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 05:02:33,127 - INFO - > Epoch 93: took 58.1s (avg 60.5s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 05:03:27,393 - INFO - train: {'epoch': 94, 'time_epoch': 53.73839, 'eta': 278.79054, 'eta_hours': 0.07744, 'loss': 1.79178364, 'lr': 9.81e-06, 'params': 385126, 'time_iter': 0.08598, 'accuracy': 0.16659, 'f1': 0.04814, 'accuracy-SBM': 0.16666, 'auc': 0.50026}
+2025-07-05 05:03:29,387 - INFO - val: {'epoch': 94, 'time_epoch': 1.95006, 'loss': 1.79178298, 'lr': 0, 'params': 385126, 'time_iter': 0.03095, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 05:03:31,379 - INFO - test: {'epoch': 94, 'time_epoch': 1.95935, 'loss': 1.79177596, 'lr': 0, 'params': 385126, 'time_iter': 0.0311, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 05:03:31,381 - INFO - > Epoch 94: took 58.3s (avg 60.5s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 05:04:25,094 - INFO - train: {'epoch': 95, 'time_epoch': 53.15661, 'eta': 222.92403, 'eta_hours': 0.06192, 'loss': 1.79177845, 'lr': 6.82e-06, 'params': 385126, 'time_iter': 0.08505, 'accuracy': 0.16655, 'f1': 0.04887, 'accuracy-SBM': 0.16662, 'auc': 0.50014}
+2025-07-05 05:04:27,137 - INFO - val: {'epoch': 95, 'time_epoch': 1.99704, 'loss': 1.79178211, 'lr': 0, 'params': 385126, 'time_iter': 0.0317, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.4999}
+2025-07-05 05:04:29,182 - INFO - test: {'epoch': 95, 'time_epoch': 2.01099, 'loss': 1.79177453, 'lr': 0, 'params': 385126, 'time_iter': 0.03192, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.5015}
+2025-07-05 05:04:29,184 - INFO - > Epoch 95: took 57.8s (avg 60.4s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 05:05:23,236 - INFO - train: {'epoch': 96, 'time_epoch': 53.39616, 'eta': 167.12081, 'eta_hours': 0.04642, 'loss': 1.79179337, 'lr': 4.37e-06, 'params': 385126, 'time_iter': 0.08543, 'accuracy': 0.16657, 'f1': 0.04778, 'accuracy-SBM': 0.16664, 'auc': 0.49874}
+2025-07-05 05:05:25,237 - INFO - val: {'epoch': 96, 'time_epoch': 1.95596, 'loss': 1.79178117, 'lr': 0, 'params': 385126, 'time_iter': 0.03105, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 05:05:27,234 - INFO - test: {'epoch': 96, 'time_epoch': 1.96486, 'loss': 1.79177299, 'lr': 0, 'params': 385126, 'time_iter': 0.03119, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 05:05:27,236 - INFO - > Epoch 96: took 58.1s (avg 60.4s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 05:06:21,877 - INFO - train: {'epoch': 97, 'time_epoch': 53.97397, 'eta': 111.37851, 'eta_hours': 0.03094, 'loss': 1.7917832, 'lr': 2.46e-06, 'params': 385126, 'time_iter': 0.08636, 'accuracy': 0.16656, 'f1': 0.04783, 'accuracy-SBM': 0.16663, 'auc': 0.49999}
+2025-07-05 05:06:23,882 - INFO - val: {'epoch': 97, 'time_epoch': 1.96173, 'loss': 1.79178075, 'lr': 0, 'params': 385126, 'time_iter': 0.03114, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.50001}
+2025-07-05 05:06:25,874 - INFO - test: {'epoch': 97, 'time_epoch': 1.96094, 'loss': 1.79177294, 'lr': 0, 'params': 385126, 'time_iter': 0.03113, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.49998}
+2025-07-05 05:06:25,877 - INFO - > Epoch 97: took 58.6s (avg 60.4s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 05:07:20,402 - INFO - train: {'epoch': 98, 'time_epoch': 53.95766, 'eta': 55.67176, 'eta_hours': 0.01546, 'loss': 1.79177432, 'lr': 1.09e-06, 'params': 385126, 'time_iter': 0.08633, 'accuracy': 0.16661, 'f1': 0.04778, 'accuracy-SBM': 0.16668, 'auc': 0.49959}
+2025-07-05 05:07:22,438 - INFO - val: {'epoch': 98, 'time_epoch': 1.9916, 'loss': 1.79178159, 'lr': 0, 'params': 385126, 'time_iter': 0.03161, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 05:07:24,467 - INFO - test: {'epoch': 98, 'time_epoch': 1.99425, 'loss': 1.79177255, 'lr': 0, 'params': 385126, 'time_iter': 0.03165, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.5}
+2025-07-05 05:07:24,469 - INFO - > Epoch 98: took 58.6s (avg 60.4s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 05:08:19,041 - INFO - train: {'epoch': 99, 'time_epoch': 54.01026, 'eta': 0.0, 'eta_hours': 0.0, 'loss': 1.79177198, 'lr': 2.7e-07, 'params': 385126, 'time_iter': 0.08642, 'accuracy': 0.1666, 'f1': 0.04776, 'accuracy-SBM': 0.16667, 'auc': 0.49971}
+2025-07-05 05:08:21,061 - INFO - val: {'epoch': 99, 'time_epoch': 1.97596, 'loss': 1.79178309, 'lr': 0, 'params': 385126, 'time_iter': 0.03136, 'accuracy': 0.16313, 'f1': 0.04675, 'accuracy-SBM': 0.16667, 'auc': 0.49986}
+2025-07-05 05:08:23,048 - INFO - test: {'epoch': 99, 'time_epoch': 1.95483, 'loss': 1.79177215, 'lr': 0, 'params': 385126, 'time_iter': 0.03103, 'accuracy': 0.1662, 'f1': 0.0475, 'accuracy-SBM': 0.16667, 'auc': 0.49999}
+2025-07-05 05:08:23,175 - INFO - > Epoch 99: took 58.6s (avg 60.4s) | Best so far: epoch 2	train_loss: 1.7480 train_accuracy-SBM: 0.2085	val_loss: 1.7379 val_accuracy-SBM: 0.2106	test_loss: 1.7375 test_accuracy-SBM: 0.2075
+2025-07-05 05:08:23,175 - INFO - Avg time per epoch: 60.37s
+2025-07-05 05:08:23,175 - INFO - Total train loop time: 1.68h
+2025-07-05 05:08:23,176 - INFO - Task done, results saved in results/Cluster/Cluster-NAS-45
+2025-07-05 05:08:23,176 - INFO - Total time: 6113.67s (1.70h)
+2025-07-05 05:08:23,193 - INFO - Results aggregated across runs saved in results/Cluster/Cluster-NAS-45/agg
+2025-07-05 05:08:23,194 - INFO - === OPTIMIZED TRAINING COMPLETED SUCCESSFULLY! ===
+2025-07-05 05:08:23,194 - INFO - Results saved in: results/Cluster/Cluster-NAS-45
+2025-07-05 05:08:23,194 - INFO - Test results JSON files saved in: results/Cluster/Cluster-NAS-45/test_results/
+Completed seed 45. Results saved in results/Cluster/Cluster-NAS-45
+----------------------------------------
+Submitting next job for seed 47
+Submitted batch job 5334616
